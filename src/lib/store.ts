@@ -21,7 +21,10 @@ export interface Save {
   missed: string[];
 }
 
-const KEY = "grand-rounds-save";
+const GUEST_KEY = "grand-rounds-save";
+/** Signed-in players have their own copy on the device, so guest progress is never overwritten. */
+let key = GUEST_KEY;
+let onChange: (() => void) | null = null;
 
 function fresh(): Save {
   const owned: Record<string, number> = {};
@@ -35,31 +38,64 @@ const listeners = new Set<() => void>();
 
 function load(): Save {
   if (current) return current;
+  current = stored(key) ?? fresh();
+  return current;
+}
+
+function stored(from: string): Save | null {
   try {
-    const raw = localStorage.getItem(KEY);
-    const saved = raw ? (JSON.parse(raw) as Partial<Save>) : null;
-    if (saved?.version === 1) {
-      const base = fresh();
-      const owned = { ...base.owned };
-      for (const [id, n] of Object.entries(saved.owned ?? {})) if (hasCard(id)) owned[id] = Math.max(owned[id] ?? 0, Number(n) || 0);
-      current = {
-        ...base, ...saved, version: 1, owned,
-        decks: (saved.decks ?? []).map((d) => ({ ...d, cards: d.cards.filter(hasCard) })),
-        missed: (saved.missed ?? []).filter(hasCard),
-      };
-      return current;
-    }
+    return readSave(JSON.parse(localStorage.getItem(from) ?? "null"));
   } catch {
     // A blocked or damaged store means starting fresh for this visit.
+    return null;
   }
-  current = fresh();
-  return current;
+}
+
+/** Checks a save from this device or from the account. Null means that it cannot be used. */
+export function readSave(value: unknown): Save | null {
+  const saved = value as Partial<Save> | null;
+  if (saved?.version !== 1) return null;
+  const base = fresh();
+  const owned = { ...base.owned };
+  for (const [id, n] of Object.entries(saved.owned ?? {})) if (hasCard(id)) owned[id] = Math.max(owned[id] ?? 0, Number(n) || 0);
+  return {
+    ...base, ...saved, version: 1, owned,
+    decks: (saved.decks ?? []).map((d) => ({ ...d, cards: d.cards.filter(hasCard) })),
+    missed: (saved.missed ?? []).filter(hasCard),
+  };
+}
+
+function keep() {
+  try { localStorage.setItem(key, JSON.stringify(current)); } catch { /* Progress lasts for this visit only. */ }
+  listeners.forEach((l) => l());
 }
 
 export function update(change: (s: Save) => Save) {
   current = change(load());
-  try { localStorage.setItem(KEY, JSON.stringify(current)); } catch { /* Progress lasts for this visit only. */ }
+  keep();
+  onChange?.();
+}
+
+export const currentSave = (): Save => load();
+const accountKey = (user: string) => `${GUEST_KEY}-${user}`;
+/** What this device last held for an account, if anything. */
+export const accountSave = (user: string) => stored(accountKey(user));
+
+/** Shows an account's progress and reports each later change, or goes back to guest progress. */
+export function showAccountSave(user: string, save: Save, changed: () => void) {
+  key = accountKey(user);
+  current = save;
+  onChange = changed;
+  keep();
+}
+export function showGuestSave() {
+  key = GUEST_KEY;
+  current = null;
+  onChange = null;
   listeners.forEach((l) => l());
+}
+export function forgetAccountSave(user: string) {
+  try { localStorage.removeItem(accountKey(user)); } catch { /* Nothing was stored. */ }
 }
 
 export function useSave(): Save {

@@ -4,7 +4,7 @@ import type { Question } from "@/game/quiz";
 import { CardView } from "./CardView";
 
 export function Quiz({ question, onAnswer, onDone, reward, doneLabel }: {
-  question: Question; onAnswer: (right: boolean) => void; onDone: () => void; reward: string; doneLabel: string;
+  question: Question; onAnswer: (right: boolean, pick: string) => void; onDone: () => void; reward: string; doneLabel: string;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const right = picked === question.answer.id;
@@ -16,7 +16,7 @@ export function Quiz({ question, onAnswer, onDone, reward, doneLabel }: {
           <button
             key={o.id} disabled={picked !== null}
             className={picked === null ? "" : o.id === question.answer.id ? "right" : o.id === picked ? "wrong" : "off"}
-            onClick={() => { setPicked(o.id); onAnswer(o.id === question.answer.id); }}
+            onClick={() => { setPicked(o.id); onAnswer(o.id === question.answer.id, o.id); }}
           >{o.name}</button>
         ))}
       </div>

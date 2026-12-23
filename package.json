@@ -8,11 +8,13 @@
     "dev": "npm run cards && next dev",
     "build": "npm run cards && next build",
     "typecheck": "tsc --noEmit",
-    "test": "npm run cards && vitest run"
+    "test": "npm run cards && vitest run",
+    "server": "npm run cards && esbuild src/server/handler.ts --bundle --format=esm --platform=neutral --minify-syntax --outfile=supabase/functions/duel/rules.js"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",
     "@fontsource/alegreya-sans": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -21,6 +23,8 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "supabase": "^3.8.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

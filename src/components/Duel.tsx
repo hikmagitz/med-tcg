@@ -7,6 +7,7 @@ import { attackOf, attackTargets, BOARD_LIMIT, canPlay, grantEnergy, hero, newGa
 import { makeQuestion, type Question } from "@/game/quiz";
 import type { Card, GameEvent, GameState, Move, Side, Target, Unit } from "@/game/types";
 import { deckSubjects, recordAnswer, update } from "@/lib/store";
+import type { DuelAction, DuelView } from "@/server/match";
 import { Art, CardView, Fact } from "./CardView";
 import { Dialog } from "./Dialog";
 import { Quiz } from "./Quiz";
@@ -14,6 +15,8 @@ import { Quiz } from "./Quiz";
 interface Props {
   mine: string[]; theirs: string[]; foeName: string; level: Level; reward: number; seed: number;
   onLeave: () => void; onAgain: () => void;
+  /** Set when the opponent is another player. The server then applies every move and this page shows the result. */
+  online?: { view: DuelView; due: number; busy: boolean; error: string; send: (a: DuelAction) => Promise<boolean> };
 }
 type Selected = { kind: "hand" | "unit"; uid: number } | null;
 interface Pop { id: number; target: Target; text: string; good: boolean }
@@ -67,6 +70,14 @@ function HeroBar({ state, side, name, legal, pops, onClick, onLook }: { state: G
   );
 }
 
+/** Seconds left before the server passes the turn. */
+function Clock({ due }: { due: number }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, []);
+  const left = Math.max(0, Math.ceil((due - now) / 1000));
+  return <span className={`clock${left <= 15 ? " warn" : ""}`} role="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>;
+}
+
 function describe(e: GameEvent): string | null {
   const who = (s: Side) => (s === 0 ? "You" : "Opponent");
   switch (e.kind) {
@@ -79,9 +90,10 @@ function describe(e: GameEvent): string | null {
   }
 }
 
-export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAgain }: Props) {
-  const [state, setState] = useState<GameState>(() => newGame(mine, theirs, seed, 0));
-  const [phase, setPhase] = useState<"opening" | "play">("opening");
+export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAgain, online }: Props) {
+  const [state, setState] = useState<GameState>(() => online?.view.state ?? newGame(mine, theirs, seed, 0));
+  const [localPhase, setPhase] = useState<"opening" | "play">("opening");
+  const phase = online ? (online.view.opening ? "opening" : "play") : localPhase;
   const [redrawn, setRedrawn] = useState(false);
   const [selected, setSelected] = useState<Selected>(null);
   const [look, setLook] = useState<Card | null>(null);
@@ -96,7 +108,9 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
   const paid = useRef(false);
   const foeQuiz = useRef(0);
 
-  const myTurn = state.turn === 0 && phase === "play" && state.winner === null;
+  const version = useRef(online?.view.version ?? 0);
+
+  const myTurn = state.turn === 0 && phase === "play" && state.winner === null && !online?.busy;
   const me = state.players[0], foe = state.players[1];
   const subjects = useMemo(() => deckSubjects(mine), [mine]);
 
@@ -117,11 +131,32 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
     const lines = next.events.map(describe).filter((x): x is string => x !== null);
     if (lines.length) setLog((old) => [...lines.reverse(), ...old].slice(0, 60));
   }
-  const act = (move: Move) => commit(step(state, move));
+  const act = (move: Move) => { if (online) void online.send({ do: "move", move }); else commit(step(state, move)); };
+
+  const view = online?.view;
+  useEffect(() => {
+    if (!view || view.version <= version.current) return;
+    version.current = view.version;
+    const play = view.state.events.find((e) => e.kind === "play" && e.side === 1);
+    if (play?.kind === "play") setShown(card(play.card));
+    if (view.state.turn === 1) setQuestion(null);
+    commit(view.state);
+  }, [view]);
+
+  async function ask() {
+    if (online) { await online.send({ do: "ask" }); return; }
+    const q = makeQuestion(subjects, Math.random, asked);
+    setQuestion(q); setAsked((a) => [...a, q.answer.id]); setAskedRound(state.round);
+  }
+  // Also brings an unanswered question back after the page is reloaded.
+  const served = view?.question;
+  useEffect(() => {
+    if (served) setQuestion((q) => q ?? { answer: card(served.answer), options: served.options.map(card) });
+  }, [served?.answer]);
 
   // The opponent acts one move at a time so that each one can be followed.
   useEffect(() => {
-    if (phase !== "play" || state.turn !== 1 || state.winner !== null) return;
+    if (online || phase !== "play" || state.turn !== 1 || state.winner !== null) return;
     const played = state.events.some((e) => e.kind === "play" && e.side === 1);
     const timer = setTimeout(() => {
       if (level === "professor" && foeQuiz.current !== state.round) {
@@ -139,7 +174,7 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
       commit(next);
     }, played ? 1900 : 900);
     return () => clearTimeout(timer);
-  }, [state, phase, level]);
+  }, [state, phase, level, online]);
 
   useEffect(() => {
     if (!shown) return;
@@ -189,9 +224,9 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
 
   const unitPicked = selected?.kind === "unit" ? me.board.find((u) => u.uid === selected.uid) : undefined;
   const inspect = held ?? look ?? (unitPicked ? card(unitPicked.card) : null);
-  const canAsk = myTurn && askedRound !== state.round;
+  const canAsk = myTurn && (view ? !view.asked : askedRound !== state.round);
   const anyMove = me.hand.some((h) => canPlay(state, 0, h.uid)) || me.board.some((u) => attackTargets(state, 0, u.uid).length);
-  const status = state.winner !== null ? "" : phase === "opening" ? "Choose your opening hand." : !myTurn ? `${foeName} is thinking.`
+  const status = state.winner !== null ? "" : phase === "opening" ? "Choose your opening hand." : state.turn === 1 ? `${foeName} is thinking.`
     : needsTarget ? "Choose a highlighted target." : unitPicked ? "Choose what to attack." : anyMove ? "Your turn." : "Nothing left to play. End your turn.";
   const popsFor = (t: Target) => pops.filter((p) => p.target === t);
 
@@ -204,8 +239,9 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
           {foe.board.length === 0 && <span className="empty">No units</span>}
         </div>
         <div className="midline">
-          <p aria-live="polite">{status}</p>
-          <button className={canAsk ? "ask" : ""} disabled={!canAsk} onClick={() => { const q = makeQuestion(subjects, Math.random, asked); setQuestion(q); setAsked((a) => [...a, q.answer.id]); setAskedRound(state.round); }}>
+          <p aria-live="polite">{online?.error ? <span className="warn">{online.error}</span> : status}</p>
+          {online && phase === "play" && state.winner === null && <Clock due={online.due} />}
+          <button className={canAsk ? "ask" : ""} disabled={!canAsk} onClick={() => void ask()}>
             {canAsk ? "Knowledge check, +1 ATP" : "Question used"}
           </button>
           <button className="primary" disabled={!myTurn} onClick={() => act({ type: "end" })}>End turn</button>
@@ -254,33 +290,45 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
       {phase === "opening" && (
         <Dialog label="Your opening hand" wide>
           <h2>Your opening hand</h2>
-          <p>You go first against the {foeName}. Cheap cards are useful early. You can swap this hand once.</p>
+          <p>{online ? `${state.turn === 0 ? "You go" : `${foeName} goes`} first.` : `You go first against the ${foeName}.`} Cheap cards are useful early. You can swap this hand once.</p>
           <div className="opening">{me.hand.map((h) => <CardView key={h.uid} card={card(h.card)} />)}</div>
           <div className="row">
-            <button className="primary" onClick={() => setPhase("play")}>Keep this hand</button>
-            <button disabled={redrawn} onClick={() => { setState(redraw(state, 0)); setRedrawn(true); }}>{redrawn ? "Already swapped" : "Swap the hand"}</button>
+            {view?.opening?.ready ? <p>Waiting for {foeName} to choose.</p> : online ? (
+              <>
+                <button className="primary" disabled={online.busy} onClick={() => void online.send({ do: "keep" })}>Keep this hand</button>
+                <button disabled={online.busy || view?.opening?.swapped} onClick={() => void online.send({ do: "swap" })}>{view?.opening?.swapped ? "Already swapped" : "Swap the hand"}</button>
+              </>
+            ) : (
+              <>
+                <button className="primary" onClick={() => setPhase("play")}>Keep this hand</button>
+                <button disabled={redrawn} onClick={() => { setState(redraw(state, 0)); setRedrawn(true); }}>{redrawn ? "Already swapped" : "Swap the hand"}</button>
+              </>
+            )}
+            {online && <Clock due={online.due} />}
           </div>
+          {online?.error && <p className="warn">{online.error}</p>}
         </Dialog>
       )}
       {question && (
         <Dialog label="Knowledge check" wide>
           <h2>Which card fits this clue?</h2>
           <Quiz question={question} reward="You gained 1 ATP." doneLabel="Back to the duel"
-            onAnswer={(right) => { recordAnswer(question.answer.id, right, 0); if (right) commit(grantEnergy(state, 0, 1)); }}
+            onAnswer={(right, pick) => { if (online) void online.send({ do: "answer", pick }); recordAnswer(question.answer.id, right, 0); if (!online && right) commit(grantEnergy(state, 0, 1)); }}
             onDone={() => setQuestion(null)} />
         </Dialog>
       )}
       {leaving && state.winner === null && (
         <Dialog label="Leave the duel" onClose={() => setLeaving(false)}>
           <h2>Leave this duel?</h2>
-          <p>It will not be saved, and you will not earn credits for it.</p>
-          <div className="row"><button className="primary" onClick={() => setLeaving(false)}>Keep playing</button><button onClick={onLeave}>Leave</button></div>
+          <p>{online ? `${foeName} will win, and it will count as a loss for you.` : "It will not be saved, and you will not earn credits for it."}</p>
+          <div className="row"><button className="primary" onClick={() => setLeaving(false)}>Keep playing</button><button onClick={() => { if (online) { setLeaving(false); void online.send({ do: "leave" }); } else onLeave(); }}>Leave</button></div>
         </Dialog>
       )}
       {state.winner !== null && !question && (
         <Dialog label="Result">
           <h2>{state.winner === 0 ? "You won the duel" : "You lost this one"}</h2>
-          <p>{state.winner === 0 ? `You earned ${reward} credits.` : "You earned 15 credits for finishing. Look at the last moves, then try another deck or level."}</p>
+          {view?.ended && <p>{view.ended === "left" ? (state.winner === 0 ? `${foeName} left the duel.` : "You left the duel.") : (state.winner === 0 ? `${foeName} ran out of time.` : "You ran out of time.")}</p>}
+          <p>{state.winner === 0 ? `You earned ${reward} credits.` : "You earned 15 credits for finishing. Try another deck or a new opponent."}</p>
           <div className="row"><button className="primary" onClick={onAgain}>Play again</button><button onClick={onLeave}>Change deck or opponent</button></div>
         </Dialog>
       )}
