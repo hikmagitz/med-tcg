@@ -1,0 +1,130 @@
+@gene|Cell, Genes & Embryo
+#Organelles|cell
+Nucleus|ug4|Double-membraned compartment that stores the genome.
+Nucleolus|ub2|Dense body where ribosomal RNA is made.
+Nuclear pore complex|us2|Gate that controls traffic of RNA and proteins across a double envelope. ~nuclear pore
+Mitochondrion|ua5*|Powerhouse with its own circular DNA, inherited from the mother. ~mitochondria
+Ribosome|ub2|Two-subunit machine that reads mRNA and links amino acids. ~ribosomes
+Rough endoplasmic reticulum|ub3|Ribosome-studded membranes that make secreted proteins. ~rough er
+Smooth endoplasmic reticulum|ux2|Ribosome-free membranes for lipid synthesis and detoxification. ~smooth er
+Golgi apparatus|uc4|Stack of cisternae that modifies, sorts and ships proteins. ~golgi
+Lysosome|uk3|Acidic bag of hydrolases that digests worn-out material. ~lysosomes
+Peroxisome|ux3|Organelle rich in catalase that handles hydrogen peroxide. ~peroxisomes
+Proteasome|uk4|Barrel that shreds proteins tagged with ubiquitin. ~proteasomes
+Centrosome|ub2|Microtubule organising centre with a pair of centrioles.
+Cilium|uc1|Hair-like projection with a microtubule core that beats or senses. ~cilia
+#Membrane and transport|membrane
+Lipid bilayer|ug2|Fluid double sheet that forms the basic structure of cell membranes.
+Aquaporin|ur1|Channel that lets water cross the membrane quickly. ~aquaporins
+Sodium-potassium pump|ua3|Moves three ions out and two in for each ATP. ~k+ pump
+Ion channel|ur1|Gated pore through which ions flow down their gradient. ~ion channel
+Facilitated diffusion|ae1|Passive movement down a gradient with the help of a membrane protein.
+Osmosis|ah1|Movement of water toward the side with more solute.
+Endocytosis|ac2|Uptake of material by pinching vesicles off the plasma membrane.
+Clathrin|us2|Coat protein that shapes vesicles for receptor-mediated uptake.
+Exocytosis|ad2|Fusion of vesicles with the plasma membrane to release their cargo.
+Glycocalyx|us1|Sugar-rich coat on the outer cell surface.
+#Junctions and cytoskeleton|fiber
+Tight junction|us3|Belt of claudins and occludins that seals the space between cells. ~tight junctions
+Gap junction|ub2|Connexin channels that let ions pass directly between cells. ~gap junctions
+Desmosome|ug2|Spot weld between cells, built from cadherins and keratin filaments. ~desmosomes
+Cadherin|ub1|Calcium-dependent protein by which like cells stick together. ~cadherins
+Integrin|us2|Transmembrane receptor that ties the cytoskeleton to the matrix. ~integrins
+Microtubule|u2|Hollow tube of alpha and beta tubulin. ~microtubules
+Microfilament|ur1|Thinnest cytoskeletal fibre, a double helix of actin. ~actin filaments
+Intermediate filament|ug3|Rope-like cytoskeletal fibre that gives mechanical strength. ~intermediate filaments
+Kinesin|ur2|Motor that walks toward the plus end of a microtubule.
+Dynein|ur2|Motor that walks toward the minus end and bends cilia.
+#Signalling|signal
+G protein-coupled receptor|ub3|Seven-pass membrane receptor that activates a trimeric GTP-binding partner. ~g protein
+Receptor tyrosine kinase|ub4|Pairs up on ligand binding and phosphorylates itself, as for insulin. ~tyrosine kinase
+Cyclic AMP|ab2|Second messenger made by adenylyl cyclase. ~camp
+Protein kinase A|ub3|Enzyme set free from its regulatory subunits by cAMP.
+Inositol trisphosphate|ae1|Second messenger that opens calcium stores in the ER. ~ip3
+Calmodulin|ub2|Small protein that senses calcium and switches on kinases.
+Ras protein|uk3|Small GTPase that is mutated in many human cancers. ~ras
+Paracrine signalling|ab1|Message that acts on neighbouring cells only. ~paracrine
+#Cell cycle and death|cell
+Mitosis|ab3|Division that gives two genetically identical daughter cells.
+Meiosis|ac3|Two divisions that halve the chromosome number in germ cells.
+S phase|ac2|Stretch of interphase in which DNA is copied.
+Metaphase|as2|Stage when chromosomes line up at the equator; ideal for a karyotype.
+Anaphase|ad2|Stage when sister chromatids are pulled apart.
+Cytokinesis|ab2|Splitting of the cytoplasm by a contractile ring.
+Cyclin|ub2|Protein whose level rises and falls to activate its partner kinase. ~cyclins
+p53|uk5*|Guardian of the genome that stops damaged cells from dividing.
+Apoptosis|ak4|Tidy programmed cell death carried out by caspases.
+Necrosis|aa4|Messy cell death with swelling, rupture and inflammation.
+Autophagy|ah2|Self-digestion of organelles inside a double membrane.
+Telomerase|ue4|Enzyme that adds repeats to chromosome ends.
+#DNA and expression|dna
+DNA double helix|ue5*|Two antiparallel strands held by A-T and G-C pairs. ~double helix
+Helicase|ur1|Unwinds the two strands ahead of the replication fork. ~helicase
+DNA polymerase|ub3|Copies a template by adding nucleotides in the 5' to 3' direction.
+DNA ligase|uh2|Seals nicks between Okazaki fragments.
+Topoisomerase|ur2|Relieves supercoils by cutting and rejoining strands. ~topoisomerase
+RNA polymerase|ub3|Transcribes a gene after binding its promoter.
+Messenger RNA|uc2|Carries codons from the nucleus to the ribosome. ~mrna
+Transfer RNA|ua1|Cloverleaf molecule that brings amino acids to the ribosome. ~trna
+MicroRNA|as1|Short transcript that silences genes by binding their messages. ~micrornas
+Spliceosome|uc3|Removes introns and joins exons.
+Histone|ug2|Basic protein around which DNA is wound. ~histones
+DNA methylation|as2|Epigenetic mark on cytosines that usually silences a gene. ~methylation
+Reverse transcriptase|uk3|Makes DNA from an RNA template.
+Restriction enzyme|uk2|Bacterial scissors that cut DNA at specific palindromes. ~restriction enzyme
+#Mutations and inheritance|dna
+Missense mutation|ar2|Base change that swaps one amino acid for another. ~missense
+Nonsense mutation|ak3|Base change that creates a premature stop codon. ~nonsense
+Frameshift mutation|aa3|Insertion or deletion that is not a multiple of three bases. ~frameshift
+Point mutation|ad1|Change of a single base pair.
+Autosomal dominant inheritance|ab2|Pattern where one mutant copy is enough and every generation is affected. ~autosomal dominant
+Autosomal recessive inheritance|ar1|Pattern where two carrier parents have a one-in-four risk. ~autosomal recessive
+X-linked recessive inheritance|ad2|Pattern in which carrier mothers pass a disease mainly to sons. ~x-linked
+Genomic imprinting|as2|Expression that depends on which parent a gene came from. ~imprinting
+X inactivation|as3|Silencing of one sex chromosome in female cells, leaving a Barr body. ~inactivation
+Karyotype|ac2|Ordered picture of all the chromosomes of a cell.
+FISH probe|ac3|Fluorescent DNA that lights up a chosen chromosome region. ~fluorescence in situ
+Array CGH|ac4|Chip that compares DNA to find small gains and losses. ~cgh
+Polymerase chain reaction|ac4|Cycles of heating and cooling that copy a DNA segment millions of times.
+Pedigree chart|ac1|Family diagram in which squares are males and circles females. ~pedigree
+#Genetic conditions|chromosome
+Down syndrome|cf4|Trisomy 21, more frequent with advancing maternal age.
+Edwards syndrome|cb4|Trisomy 18, with overlapping fingers and rocker-bottom feet.
+Patau syndrome|cb5|Trisomy 13, with cleft lip, extra digits and midline defects.
+Turner syndrome|cw3|45,X: short stature, webbed neck and streak ovaries.
+Klinefelter syndrome|cf3|47,XXY: tall stature, small testes and infertility.
+Cri du chat syndrome|cw2|Deletion on 5p with a high-pitched, cat-like infant cry. ~cri du chat
+Prader-Willi syndrome|cf3|Loss of paternal 15q genes, with hypotonia and insatiable appetite. ~prader
+Angelman syndrome|cw3|Loss of maternal 15q genes, with seizures and frequent laughter. ~angelman
+Philadelphia chromosome|cb5|Translocation t(9;22) that creates BCR-ABL in chronic myeloid leukaemia.
+Robertsonian translocation|ar2|Fusion of two acrocentric chromosomes at the centromere. ~robertsonian
+Fragile X syndrome|cf3|CGG repeat expansion that is a common inherited cause of intellectual disability. ~fragile
+Cystic fibrosis|cb4|CFTR defect that gives thick mucus and salty sweat.
+Sickle cell disease|cb5|One valine for glutamate swap in beta globin that deforms red cells. ~sickle
+Huntington disease|cw5|CAG repeat disorder with chorea and earlier onset in later generations. ~huntington
+Haemophilia A|cb3|X-linked lack of factor VIII with bleeding into joints. ~hemophilia
+Achondroplasia|cw2|Dominant FGFR3 mutation that causes short-limbed dwarfism.
+Marfan syndrome|cw4|Fibrillin defect with long limbs, lens dislocation and aortic aneurysm.
+#Embryology|embryo
+Capacitation|ab1|Final functional maturing of sperm inside the female genital tract.
+Corpus luteum|uh2|Yellow body left after ovulation that secretes progesterone.
+Ectoderm|ub2|Outer germ layer that gives the epidermis and the nervous system.
+Mesoderm|ub3|Middle germ layer that gives muscle, bone, blood and kidneys.
+Endoderm|ub2|Inner germ layer that lines the gut and the airways.
+Amniotic fluid|ah2|Liquid that surrounds and protects the fetus. ~amniotic
+Spermatozoon|ur1|Haploid motile cell with an acrosome, a midpiece and a tail. ~spermatozoa
+Oocyte|ue3|Female germ cell arrested in metaphase II until fertilisation. ~oocytes
+Acrosome reaction|ad1|Enzyme release that lets a sperm pass through the zona pellucida.
+Zygote|ub1|Single diploid cell formed by fusion of two gametes.
+Morula|us1|Solid ball of cells that looks like a mulberry.
+Blastocyst|ub3|Hollow ball with an inner cell mass that implants at about day 6.
+Syncytiotrophoblast|ud4|Invasive outer layer that secretes hCG.
+Gastrulation|aB5|Third-week process that forms the three germ layers.
+Notochord|ub3|Midline rod that induces the neural plate.
+Neural tube|ug3|Closes in the fourth week; failure leads to spina bifida or anencephaly.
+Neural crest|ur3|Migrating cells that form melanocytes, ganglia and much of the face.
+Somite|ub1|Block of paraxial mesoderm that gives vertebrae, muscle and dermis. ~somites
+Placenta|uh4|Organ of exchange between mother and fetus that also makes hormones.
+Umbilical cord|uh2|Normally contains two arteries and one vein.
+Yolk sac|ub2|First site of blood cell formation.
+Metanephros|ue3|Third and permanent kidney, induced by the ureteric bud.

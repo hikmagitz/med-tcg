@@ -1,0 +1,133 @@
+@anat|Anatomy
+#Bones|bone
+Clavicle|ug2|S-shaped strut that is the only bony link between the arm and the trunk.
+Scapula|ug3|Flat triangular bone that glides over the back of ribs 2 to 7.
+Humerus|u3|Its spiral groove carries the radial nerve against the shaft.
+Radius|u2|Forearm bone on the thumb side that rotates during pronation.
+Ulna|u2|Its olecranon forms the point of the elbow.
+Scaphoid|uf1|Most often fractured carpal bone; its proximal pole can lose its blood supply.
+Lunate|u1|Carpal bone most prone to dislocate forward into the carpal tunnel.
+Pisiform|us1|Pea-shaped sesamoid lying in the tendon of flexor carpi ulnaris.
+Hamate|u1|Its hook forms part of the wall of the ulnar canal at the wrist.
+Sternum|ug4|Midline breastbone made of a manubrium, a body and a xiphoid process.
+First rib|us2|Carries grooves for the subclavian vessels on its upper surface.
+Atlas|ug2|C1: a ring with no vertebral body that supports the skull.
+Axis|u3|C2: its dens is the pivot for turning the head from side to side.
+Vertebra prominens|u2|C7: its long spinous process is easily felt at the base of the neck.
+Sacrum|ug5|Five fused vertebrae wedged between the two hip bones.
+Coccyx|us1|Small terminal piece of the spine, the remnant of a tail.
+Femur|ug6*|The longest and strongest bone of the body.
+Patella|us2|Largest sesamoid bone, held inside the quadriceps tendon.
+Tibia|ug4|Medial leg bone that carries body weight down to the ankle.
+Fibula|u2|Slender lateral leg bone whose neck is crossed by the common peroneal nerve.
+Talus|us3|Tarsal bone with no muscle attachments that sits in the ankle mortise.
+Calcaneus|ug3|Heel bone, and the largest of the tarsal bones.
+Mandible|u3|The only skull bone that moves freely, at two synovial joints.
+Sphenoid|us4|Butterfly-shaped skull bone that houses the pituitary fossa.
+#Joints and ligaments|joint
+Glenohumeral joint|ur3|Ball-and-socket joint that trades stability for the widest range of movement.
+Sternoclavicular joint|us2|Saddle-type synovial joint with an articular disc, joining the arm to the chest.
+Elbow joint|u2|Hinge where the trochlea and capitulum meet the ulna and radius.
+Hip joint|ug5|Deep ball-and-socket joint between the acetabulum and the femoral head.
+Knee joint|u4|Largest synovial joint, cushioned by two crescent-shaped menisci.
+Ankle joint|u3|Hinge formed by a malleolar mortise gripping the trochlea of the talus.
+Anterior cruciate ligament|uf2|Stops the tibia from sliding forward on the femur.
+Posterior cruciate ligament|ug2|Stops the tibia from sliding backward under the femur.
+Medial meniscus|uf1|C-shaped knee cartilage, less mobile and more often torn than its partner.
+Iliofemoral ligament|ug4|Y-shaped band, the strongest of its joint, that limits hyperextension. ~iliofemoral
+Ligamentum flavum|us2|Elastic, yellowish band joining the laminae of neighbouring vertebrae.
+Intervertebral disc|ue3|A gel-like nucleus pulposus held inside a ring of fibrocartilage.
+Temporomandibular joint|u2|Jaw joint divided by a disc into gliding and hinge compartments.
+Annular ligament|us1|Sling that holds the head of the radius against the ulna.
+#Muscles of the trunk and arm|muscle
+Diaphragm|ue5*|Dome-shaped chief muscle of inspiration, supplied by C3, C4 and C5.
+Trapezius|ug3|Large back muscle, supplied by the accessory nerve, that shrugs the shoulders.
+Latissimus dorsi|u4|Broad climbing muscle that extends, adducts and medially rotates the arm.
+Deltoid|u3|Rounded shoulder muscle that takes abduction from 15 to 90 degrees.
+Supraspinatus|ur1|Rotator cuff muscle that starts the first 15 degrees of abduction.
+Infraspinatus|u2|Rotator cuff muscle that is a main lateral rotator of the arm.
+Subscapularis|ug3|Rotator cuff muscle that rotates the arm medially from the front.
+Serratus anterior|u3|Holds the scapula to the chest wall; weakness causes winging.
+Pectoralis major|u4|Fan-shaped chest muscle that adducts and medially rotates the arm.
+Biceps brachii|u3|Powerful supinator that also flexes the elbow.
+Brachialis|u2|Main flexor of the elbow, lying deep to a two-headed muscle.
+Triceps brachii|u3|Three-headed extensor of the elbow, supplied by the radial nerve.
+Flexor digitorum profundus|u2|The only muscle that flexes the distal finger joints.
+Opponens pollicis|ub1|Thenar muscle that brings the thumb across to meet the fingertips.
+External oblique|ug3|Outermost flat abdominal muscle; its aponeurosis forms the inguinal ligament.
+Rectus abdominis|ug3|Paired vertical muscle crossed by tendinous intersections.
+Transversus abdominis|us3|Deepest flat muscle of the abdominal wall, with horizontal fibres.
+Sternocleidomastoid|u2|Neck muscle that tilts the head to its own side and turns the face away.
+#Muscles of the lower limb|muscle
+Iliopsoas|u4|Strongest flexor of the hip, inserting on the lesser trochanter.
+Gluteus maximus|ug5|Largest muscle of the body, extending the hip when climbing stairs.
+Gluteus medius|ug3|Keeps the pelvis level in walking; weakness gives a Trendelenburg sign.
+Piriformis|u2|Key landmark of the gluteal region; the sciatic nerve usually exits below it.
+Quadriceps femoris|u5|Four-part extensor of the knee, supplied by the femoral nerve.
+Sartorius|ur2|Longest muscle of the body, crossing the thigh like a strap.
+Biceps femoris|u3|Lateral hamstring, inserting on the head of the fibula.
+Popliteus|ua1|Unlocks the fully extended knee so that flexion can begin.
+Tibialis anterior|u2|Main dorsiflexor of the foot; its loss contributes to foot drop.
+Gastrocnemius|ur3|Two-headed calf muscle that gives push-off for jumping.
+Soleus|ug3|Deep calf muscle whose steady work and venous pumping aid standing.
+Levator ani|ug4|Main muscle of the pelvic floor, supporting the pelvic organs.
+#Nerves of the limbs|nerve
+Brachial plexus|ub5*|Network of the C5 to T1 roots that supplies the whole upper limb.
+Median nerve|ub3|Compressed in the carpal tunnel, causing thenar wasting.
+Ulnar nerve|ur2|Vulnerable behind the medial epicondyle; its lesion produces a claw hand.
+Radial nerve|u3|Damage in the spiral groove of the humerus causes wrist drop.
+Axillary nerve|uh2|Winds around the surgical neck of the humerus to reach the deltoid.
+Musculocutaneous nerve|ub2|Pierces coracobrachialis and supplies the front of the arm.
+Long thoracic nerve|uf2|Supplies serratus anterior; injury makes the scapula wing.
+Phrenic nerve|uh3|Descends through the thorax to be the motor supply of the diaphragm.
+Femoral nerve|ub3|Arises from L2 to L4 and enters the thigh lateral to its artery.
+Obturator nerve|u2|Supplies the adductor compartment of the thigh.
+Sciatic nerve|ur5|Thickest nerve of the body, splitting into tibial and common peroneal parts.
+Common peroneal nerve|uf2|Winds round the neck of the fibula, where a cast can compress it. ~peroneal
+Tibial nerve|ub2|Supplies the calf and the sole, passing behind the medial malleolus.
+Pudendal nerve|uw2|Main nerve of the perineum, arising from S2 to S4.
+#Vessels|vessel
+Aortic arch|uh4|Gives off the brachiocephalic, left common carotid and left subclavian arteries. ~aortic arch
+Abdominal aorta|ud5|Enters at T12 and divides at L4 into the common iliac arteries.
+Coeliac trunk|uh3|First unpaired abdominal branch, supplying the foregut. ~coeliac
+Superior mesenteric artery|uh4|Supplies the midgut and crosses in front of the third part of the duodenum.
+Inferior mesenteric artery|uh2|Supplies the hindgut from the left colic flexure to the upper rectum.
+Renal artery|ua3|Leaves the aorta near L1 to L2 to feed a filtering organ.
+Common carotid artery|ur3|Divides at about C4 into an internal and an external branch.
+Subclavian artery|u3|Becomes the axillary artery at the outer border of the first rib.
+Brachial artery|uh2|Its pulse is used at the elbow for measuring blood pressure.
+Radial artery|ur1|Its pulse is felt at the wrist, lateral to flexor carpi radialis.
+Femoral artery|ud4|Pulsates midway between the anterior superior iliac spine and the pubic symphysis.
+Popliteal artery|us3|Deepest structure behind the knee, tethered and at risk in dislocations.
+Superior vena cava|uh3|Returns blood from the head, neck and arms to the right atrium.
+Inferior vena cava|uh4|Formed at L5, it returns blood from the lower body to the heart.
+Azygos vein|ue2|Links the two caval systems along the right side of the thoracic spine. ~azygos
+Great saphenous vein|uf2|Longest vein of the body, often harvested for bypass grafts. ~saphenous
+Hepatic portal vein|ud4|Formed behind the neck of the pancreas by the splenic and superior mesenteric veins. ~portal vein
+Thoracic duct|ue3|Largest lymphatic vessel, emptying near the left venous angle.
+#Viscera|organ
+Oesophagus|u2|Muscular tube that passes through the diaphragm at T10. ~esophagus
+Stomach|uk4|Expands between the cardia and the pylorus and churns food into chyme.
+Duodenum|ua3|C-shaped first part of the small bowel, wrapped around the head of the pancreas.
+Jejunum|ua2|Upper small bowel with long vasa recta and prominent circular folds.
+Ileum|ua2|Last part of the small bowel, joining the caecum at a valve.
+Vermiform appendix|uf1|Blind tube attached to the caecum; its base projects to McBurney's point. ~appendix
+Transverse colon|ug3|Most mobile part of the large bowel, hanging from its own mesentery.
+Rectum|ug2|Begins at S3 where the taeniae coli spread into a complete layer.
+Liver|ue7*|Largest gland of the body, divided into eight functional segments.
+Gallbladder|uk2|Stores and concentrates bile; its fundus lies at the ninth costal cartilage.
+Pancreas|ub4|Mostly retroperitoneal gland whose tail reaches the hilum of the spleen.
+Spleen|uf4|Lies along ribs 9 to 11 and is the abdominal organ often ruptured by blunt trauma.
+Greater omentum|ug3|Fatty apron that can wall off sites of inflammation in the abdomen.
+Kidney|ux4|Retroperitoneal organ whose right member sits slightly lower. ~kidneys
+Suprarenal gland|ur2|Sits on top of the kidney and combines a cortex with a medulla. ~suprarenal
+Ureter|u1|Muscular tube that narrows at the renal pelvis, the pelvic brim and the bladder wall.
+Urinary bladder|ug3|Its smooth trigone lies between the ureteric and urethral openings. ~bladder
+Prostate|u2|Walnut-sized gland surrounding the first part of the male urethra.
+Uterus|ue5|Usually lies anteverted and anteflexed above the bladder.
+Ovary|ub3|Gonad that releases an egg each month and hangs from the broad ligament.
+Testis|ub3|Gonad covered by the tunica albuginea and cooled in the scrotum.
+Trachea|u2|Kept open by C-shaped cartilages and divided at the carina.
+Larynx|us3|Voice box, whose cricoid cartilage is a complete ring.
+Thyroid gland|ub4|Butterfly-shaped neck gland joined by an isthmus over the second to fourth tracheal rings. ~thyroid
+Right lung|ue5|Has three lobes separated by an oblique and a horizontal fissure.

@@ -1,0 +1,150 @@
+@neur|Brain, Senses & Sleep
+#Brain|brain
+Frontal lobe|uc4|Seat of planning, voluntary movement and personality.
+Parietal lobe|uc3|Processes touch and the position of the body in space.
+Temporal lobe|uc3|Handles hearing, memory and language comprehension.
+Occipital lobe|uc3|Holds the primary visual cortex.
+Broca area|ub2|Motor speech region; a lesion makes speech slow and effortful. ~broca
+Wernicke area|ub2|Language comprehension region; a lesion gives fluent nonsense. ~wernicke
+Cerebellum|ub4|Coordinates movement and balance; damage causes ataxia.
+Hippocampus|uc4*|Curved structure that turns short-term memories into long-term ones.
+Amygdala|uk3|Almond-shaped centre of fear and emotional learning.
+Thalamus|uc3|Relay station for nearly all sensory input to the cortex.
+Hypothalamus|ub4|Controls hunger, thirst, temperature and the pituitary.
+Pituitary gland|ub5|Master endocrine gland resting in the sella turcica. ~pituitary
+Pineal gland|uh2|Small gland that secretes melatonin in darkness. ~pineal
+Basal ganglia|ub3|Deep nuclei that select and smooth movement.
+Substantia nigra|uf3|Dark midbrain nucleus that loses dopamine cells in Parkinson disease.
+Nucleus accumbens|ur2|Reward centre activated by addictive drugs. ~accumbens
+Locus coeruleus|ur2|Blue-tinted pontine source of noradrenaline. ~coeruleus
+Corpus callosum|ub3|Largest bundle of fibres joining the two hemispheres.
+Cerebral cortex|uc4|Folded grey outer layer of the hemispheres, mostly six cell layers thick.
+Midbrain|u3|Upper part of the brainstem, containing the colliculi.
+Pons|ug3|Middle part of the brainstem, bridging toward the cerebellum.
+Medulla oblongata|ug5|Lowest part of the brainstem, with the vital breathing and heart centres. ~medulla
+Limbic system|aB3|Circuit of emotion, motivation and memory. ~limbic
+Spinal cord|ug4|Ends at about L1 to L2 in adults, above the cauda equina.
+#Coverings and fluid|membrane
+Dura mater|ug4|Tough outermost covering of the brain, whose folds form sinuses.
+Arachnoid mater|us2|Web-like middle covering of the brain. ~arachnoid
+Pia mater|us1|Delicate innermost covering that follows every sulcus.
+Cerebrospinal fluid|ah3|Clear liquid, about 150 ml, that cushions the brain. ~csf
+Choroid plexus|ue3|Tufts in the ventricles that produce a clear cushioning liquid. ~choroid
+Blood-brain barrier|ax3|Sealed capillary wall that filters what enters nervous tissue. ~brain barrier
+Circle of Willis|uh4|Arterial ring at the base of the brain. ~willis
+#Cranial nerves|nerve
+Olfactory nerve|uc1|CN I: carries smell through the cribriform plate. ~olfactory
+Optic nerve|uc3|CN II: carries vision from the retina.
+Oculomotor nerve|u3|CN III: moves most eye muscles and constricts the pupil. ~oculomotor
+Trochlear nerve|u1|CN IV: supplies the superior oblique and exits dorsally. ~trochlear
+Trigeminal nerve|ub4|CN V: gives facial sensation and moves the muscles of mastication. ~trigeminal
+Abducens nerve|u1|CN VI: turns the eye outward through the lateral rectus. ~abducen
+Facial nerve|ub3|CN VII: moves the muscles of expression; its palsy is named after Bell.
+Vestibulocochlear nerve|uc2|CN VIII: carries hearing and balance. ~vestibulocochlear
+Glossopharyngeal nerve|u2|CN IX: taste and sensation from the back of the tongue. ~glossopharyngeal
+Vagus nerve|uh5*|CN X: wandering parasympathetic nerve to heart, lungs and gut. ~vagus
+Accessory nerve|u2|CN XI: supplies sternocleidomastoid and trapezius.
+Hypoglossal nerve|u2|CN XII: moves the tongue, which deviates to the side of a lesion. ~hypoglossal
+#Neurotransmitters|synapse
+Acetylcholine|ur2|Transmitter of the neuromuscular junction and the vagus.
+Dopamine|ub3|Transmitter of reward and movement.
+Serotonin|uh3|Mood and sleep transmitter made from tryptophan in the raphe nuclei.
+Noradrenaline|ab3|Transmitter of alertness and of most sympathetic endings. ~norepinephrine
+GABA|uw2|Main inhibitory transmitter of the brain, enhanced by benzodiazepines.
+Endorphins|ah2|Natural opioid peptides that dull pain. ~endorphin
+Histamine|ae1|Wake-promoting amine whose blockade makes people drowsy.
+Orexin|ur2|Hypothalamic peptide that stabilises wakefulness; lost in narcolepsy. ~orexin
+Melatonin|uh2|Hormone of darkness that signals night to the body clock.
+Adenosine|as1|Builds up during waking and creates sleep pressure; blocked by caffeine.
+Substance P|ad2|Peptide transmitter of pain fibres.
+Synaptic vesicle|uf1|Small packet that releases transmitter when calcium enters. ~synaptic vesicle
+Action potential|ad2|All-or-none electrical spike that starts with sodium influx.
+Resting membrane potential|as1|About minus 70 millivolts in a typical neuron. ~resting
+Saltatory conduction|ae1|Jumping of impulses from node to node along myelinated fibres. ~saltatory
+#Tracts, reflexes and autonomics|nerve
+Corticospinal tract|ub3|Voluntary motor pathway that crosses in the medullary pyramids. ~corticospinal
+Spinothalamic tract|ub2|Ascending pathway for pain and temperature. ~spinothalamic
+Dorsal columns|ub2|Ascending pathway for fine touch and vibration. ~dorsal column
+Knee-jerk reflex|ad1|Monosynaptic stretch response tested at L3 to L4. ~patellar
+Muscle spindle|uc1|Stretch receptor inside skeletal muscle. ~spindle
+Sympathetic system|aB4|Fight-or-flight division that arises from T1 to L2. ~sympathetic
+Parasympathetic system|ah4|Rest-and-digest division from the brainstem and S2 to S4. ~parasympathetic
+Horner syndrome|cw2|Ptosis, miosis and anhidrosis on one side of the face. ~horner
+#Eye|eye
+Cornea|us2|Transparent front window that does most of the light bending.
+Lens|ub2|Flexible, biconvex body that fine-tunes focus on near objects.
+Iris|ux1|Coloured diaphragm that controls the size of the pupil.
+Ciliary body|uh2|Makes aqueous humour and changes the shape of the lens. ~ciliary
+Aqueous humour|ah1|Clear liquid that drains through the canal of Schlemm. ~aqueous
+Vitreous body|ug2|Transparent gel that fills the back of the eyeball. ~vitreous
+Retina|uc4|Light-sensitive inner layer of the eye.
+Rod cell|uc1|Photoreceptor for dim light, containing rhodopsin. ~rods
+Cone cell|uc2|Photoreceptor for colour and sharp detail. ~cones
+Fovea|uk2|Central pit of the retina with the sharpest vision.
+Optic disc|uw1|Blind spot where axons leave the eyeball.
+Choroid|ue2|Pigmented vascular layer between the retina and the sclera.
+Accommodation|ab1|Adjustment of the lens for near vision.
+Myopia|cw2|Short-sightedness: images form in front of the retina.
+Hyperopia|cw2|Far-sightedness: images would form behind the retina. ~hyperopia
+Glaucoma|cb3|Optic nerve damage, often with raised intraocular pressure.
+Cataract|cw3|Clouding of the lens that dims vision.
+#Ear|ear
+Tympanic membrane|us1|Eardrum that vibrates with sound. ~tympanic
+Ossicles|ur2|Malleus, incus and stapes: a chain that amplifies vibration. ~ossic
+Stapes|ur1|Smallest bone of the body, resting on the oval window.
+Cochlea|uc3|Snail-shaped organ where sound becomes nerve impulses.
+Organ of Corti|uc3|Hair cell apparatus that sits on the basilar membrane. ~corti
+Semicircular canals|ub2|Three loops that sense rotation of the head. ~semicircular
+Utricle|ub1|Otolith organ that senses mainly horizontal acceleration.
+Eustachian tube|uh1|Connects the middle ear with the nasopharynx. ~eustachian
+Audiometry|ac1|Test that finds hearing thresholds at different frequencies. ~audio
+Nystagmus|cw1|Rhythmic, involuntary movement of the eyes.
+#Sleep|sleep
+Circadian rhythm|aB3|Internal cycle of about 24 hours. ~circadian
+Suprachiasmatic nucleus|ub4*|Master clock of the hypothalamus, set by light. ~suprachiasmatic
+Sleep homeostasis|ah2|Process S: the pressure that rises the longer one stays awake. ~homeosta
+REM sleep|ac3|Stage of vivid dreams, darting eyes and muscle atonia. ~rem
+N1 sleep|ah1|Lightest stage, with theta waves and slow rolling eyes. ~n1
+N2 sleep|ah2|Stage with spindles and K-complexes. ~n2
+N3 sleep|ah4|Deep slow-wave stage, when growth hormone peaks. ~n3
+Sleep spindle|ab1|Burst of 11 to 16 Hz activity on the EEG in stage N2. ~spindle
+Theta waves|as1|EEG rhythm of 4 to 7 Hz that marks light sleep. ~theta
+Delta waves|as2|Slow, high-voltage EEG rhythm below 4 Hz. ~delta
+Alpha waves|ae1|EEG rhythm of 8 to 13 Hz during relaxed waking with eyes closed. ~alpha
+Polysomnography|ac4|Overnight study recording EEG, EOG, EMG and breathing.
+Actigraphy|ac1|Wrist sensor that estimates rest and activity over many days. ~actigraph
+Insomnia|cf3|Difficulty falling or staying asleep, with daytime impairment.
+Obstructive sleep apnoea|cf4|Repeated collapse of the upper airway at night, treated with CPAP. ~apnea
+Narcolepsy|cf4|Sudden daytime sleep attacks, often with cataplexy.
+Sleepwalking|cw2|NREM parasomnia in which a child may leave the bed.
+Night terrors|cw2|Sudden screaming arousal from deep sleep with no later recall. ~terror
+REM behaviour disorder|cb3|Acting out dreams because the usual muscle atonia is lost. ~behavior disorder
+Restless legs syndrome|cf2|Evening urge to move the limbs, sometimes due to low iron. ~restless
+Nightmare|cw1|Frightening dream of REM sleep that is remembered on waking.
+#Mind and behaviour|mind
+Reward pathway|ae2|Dopamine projection from the ventral tegmental area. ~reward
+Addiction|cb4|Compulsive use in spite of harm, with craving and tolerance.
+Tolerance|ar1|Need for a higher dose to obtain the same effect.
+Withdrawal syndrome|cb2|Symptoms that appear when a dependent person stops a drug. ~withdrawal
+Nicotine|ab1|Tobacco alkaloid that acts on acetylcholine receptors.
+Caffeine|ae2|Stimulant of coffee that blocks adenosine receptors.
+Alcohol|cw2|Depressant that strengthens GABA and can damage the liver.
+Anorexia nervosa|cb4|Self-imposed starvation with distorted body image.
+Bulimia nervosa|cf3|Binge eating followed by purging. ~bulimia
+Obesity|cf3|Body mass index of 30 kg per square metre or more.
+Depression|cf4|At least two weeks of low mood or loss of interest.
+Schizophrenia|cw4|Psychosis with delusions, hallucinations and disorganised thought.
+Stress response|aB2|Activation of the hypothalamic-pituitary-adrenal axis. ~stress
+Placebo effect|ah1|Improvement that comes from expectation, not from an active drug. ~placebo
+Empathy|ah2|Understanding a patient's feelings and showing that understanding.
+#Neurological disease|brain
+Ischaemic stroke|ak6|Sudden deficit from a blocked cerebral artery. ~stroke
+Epilepsy|cw4|Tendency to repeated unprovoked seizures.
+Parkinson disease|cw4|Resting tremor, rigidity and slowness of movement. ~parkinson
+Alzheimer disease|cf5|Commonest dementia, with amyloid plaques and tau tangles. ~alzheimer
+Multiple sclerosis|cb5|Autoimmune loss of myelin in the central nervous system.
+Migraine|cf2|Throbbing, often one-sided headache with nausea and light sensitivity.
+Myasthenia gravis|cw4|Antibodies against acetylcholine receptors cause fatigable weakness. ~myasthenia
+Cerebral palsy|cw3|Permanent movement disorder from injury to the developing brain.
+Guillain-Barre syndrome|cw4|Ascending weakness that often follows an infection. ~guillain
+Trigeminal neuralgia|cb3|Electric-shock facial pain set off by light touch.

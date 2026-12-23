@@ -1,0 +1,130 @@
+@hist|Histology & Blood
+#Epithelia|epithelium
+Simple squamous epithelium|ur1|Single layer of flat cells that lines vessels and alveoli for fast exchange. ~simple squamous
+Simple cuboidal epithelium|u1|One layer of box-like cells, found in many small ducts and kidney tubules. ~simple cuboidal
+Simple columnar epithelium|ua2|One layer of tall cells that lines the stomach and intestine. ~simple columnar
+Pseudostratified epithelium|ug3|All cells touch the basement membrane, but nuclei sit at different levels. ~pseudostratified
+Stratified squamous epithelium|ug4|Many layers with flat surface cells, resisting friction in skin and oesophagus. ~stratified squamous
+Transitional epithelium|ue3|Stretchable lining of the urinary tract, also called urothelium.
+Goblet cell|us2|Unicellular gland that secretes mucin. ~goblet cells
+Keratinocyte|ug2|Main epidermal cell, filled with tough intermediate filaments. ~keratinocytes
+Melanocyte|ub2|Pigment-making cell that hands its granules to neighbours in the skin. ~melanocytes
+Langerhans cell|uc2|Antigen-presenting dendritic cell of the epidermis. ~langerhans
+Merkel cell|uc1|Epidermal touch receptor cell in contact with a sensory nerve ending. ~merkel
+Basement membrane|ug2|Sheet of type IV collagen and laminin under every epithelium.
+Hemidesmosome|us1|Rivets the base of an epithelial cell to the underlying matrix. ~hemidesmosomes
+Microvilli|ua1|Actin-cored projections that form the brush border and multiply surface area.
+Stereocilia|uc2|Very long, non-motile surface projections found in the epididymis.
+Myoepithelial cell|ur2|Contractile cell that squeezes secretions out of glandular acini. ~myoepithelial
+#Glands|gland
+Merocrine secretion|ae1|Release of product by exocytosis with no loss of cell material. ~merocrine
+Apocrine secretion|ab2|Release of product together with a part of the apical cytoplasm. ~apocrine
+Holocrine secretion|ad3|The entire cell disintegrates to release its product, as in sebaceous glands. ~holocrine
+Serous acinus|uk2|Rounded cluster of cells that produces a watery, enzyme-rich secretion. ~acini
+Parotid gland|ug2|Purely serous salivary gland, crossed by the facial nerve. ~parotid
+Sublingual gland|u1|Mainly mucous salivary gland found under the tongue. ~sublingual
+Sebaceous gland|us2|Releases oily sebum into the hair follicle. ~sebaceous
+Eccrine sweat gland|uh1|Coiled gland that cools the body by evaporation. ~eccrine
+Brunner glands|ug2|Submucosal glands of the duodenum that secrete alkaline mucus. ~duodenal glands
+#Connective tissue|fiber
+Pericyte|us2|Contractile cell wrapped around capillaries that can help to repair them. ~pericytes
+Loose connective tissue|uh1|Soft areolar packing found under epithelia and around vessels. ~loose connective
+Wharton jelly|ug2|Mucous connective tissue that cushions the vessels of the umbilical cord. ~wharton
+Fibroblast|ue2|Most common connective tissue cell; it builds collagen and ground substance. ~fibroblasts
+Myofibroblast|ug3|Contractile cell that helps to close a healing wound. ~myofibroblasts
+Mast cell|uk3|Releases histamine and heparin from granules when IgE is cross-linked. ~mast cells
+Plasma cell|us3|Antibody factory with a clock-face nucleus and abundant rough ER. ~plasma cells
+White adipocyte|ue3|Energy-storing cell with one large lipid droplet. ~adipocytes
+Brown adipose tissue|ua3|Heat-producing fat, rich in mitochondria and prominent in newborns. ~brown adipose
+Type I collagen|ug4|Strongest and most abundant fibre type, in bone, tendon and skin. ~collagen
+Type II collagen|us2|Fibre type typical of hyaline and elastic cartilage. ~type ii
+Reticular fibers|us2|Delicate type III network that supports lymphoid organs and is stained by silver.
+Elastic fibers|ur2|Stretch and recoil thanks to a core of elastin on fibrillin.
+Fibronectin|ub2|Adhesive glycoprotein that links cells to the matrix through integrins.
+Hyaluronic acid|uh2|Giant, water-binding glycosaminoglycan of ground substance and synovial fluid. ~hyaluron
+Proteoglycan|us3|Core protein bristling with glycosaminoglycan chains, like a bottle brush. ~proteoglycans
+Tendon|ug3|Dense regular tissue that anchors muscle to bone.
+#Cartilage and bone|bone
+Chondrocyte|us2|Cell that lives in a lacuna within an avascular matrix. ~chondrocytes
+Hyaline cartilage|us3|Glassy tissue covering joint surfaces and forming tracheal rings.
+Elastic cartilage|ur2|Flexible tissue that shapes the external ear and the epiglottis.
+Fibrocartilage|ug3|Tissue without a perichondrium found in discs and menisci.
+Perichondrium|uh2|Fibrous sheath that nourishes and grows most cartilage.
+Osteoblast|ub2|Lays down osteoid and controls its mineralisation. ~osteoblasts
+Osteocyte|ug2|Mature cell in a lacuna that senses mechanical stress through canaliculi. ~osteocytes
+Osteoclast|uk4|Multinucleated cell with a ruffled border that resorbs bone. ~osteoclasts
+Osteon|ug4|Cylinder of concentric lamellae around a Haversian canal. ~osteons
+Volkmann canal|uh1|Transverse channel that links neighbouring Haversian canals. ~volkmann
+Periosteum|ue3|Vascular outer sheath of bone that drives fracture repair.
+Epiphyseal plate|ub3|Growth zone that lengthens a long bone until early adulthood. ~epiphyseal
+Endochondral ossification|aB4|Bone formation that replaces a cartilage model.
+Intramembranous ossification|ab2|Bone formation directly in mesenchyme, as in the flat skull bones.
+Hydroxyapatite|ab1|Calcium phosphate crystal that makes bone hard.
+Bone callus|ah3|Bridge of new tissue that unites the ends of a fracture. ~callus
+#Blood cells|blood
+Erythrocyte|ue1|Biconcave cell without a nucleus that lives about 120 days. ~erythrocytes
+Reticulocyte|ur1|Newly released red cell that still contains ribosomal RNA. ~reticulocytes
+Neutrophil|ur2|Most abundant leukocyte, first to arrive in acute bacterial infection. ~neutrophils
+Eosinophil|uk2|Bilobed leukocyte with red granules, raised in allergy and parasitic disease. ~eosinophils
+Basophil|uk1|Rarest leukocyte, with dark granules rich in histamine. ~basophils
+Monocyte|u3|Largest circulating leukocyte, which leaves blood to become a macrophage. ~monocytes
+Macrophage|ug4|Tissue phagocyte that engulfs debris and presents antigen. ~macrophages
+B lymphocyte|uc2|Matures in bone marrow and carries surface immunoglobulin. ~b lymphocytes
+T lymphocyte|ur3|Matures in the thymus and directs cell-mediated immunity. ~t lymphocytes
+Platelet|us1|Anucleate cell fragment that forms the first plug at a vessel injury. ~platelets
+Megakaryocyte|uf5|Giant marrow cell that sheds platelets from its cytoplasm. ~megakaryocytes
+Haematopoietic stem cell|ue6*|Self-renewing marrow cell from which all blood cells descend. ~hematopoietic stem
+Erythropoiesis|ah2|Formation of red cells, driven by a hormone from the kidney.
+Diapedesis|ab1|Squeezing of leukocytes between endothelial cells into the tissues.
+Blood smear|ac2|Thin film stained with a Romanowsky mixture to view blood cells. ~smear
+Haematocrit|ac1|Share of blood volume made up by packed red cells. ~hematocrit
+#Haemoglobin and clotting|clot
+Haemoglobin A|ua3|Adult oxygen carrier made of two alpha and two beta chains. ~hemoglobin
+Haemoglobin F|ur2|Fetal form with gamma chains and a higher affinity for oxygen. ~hbf
+Haemostasis|ah2|Vessel spasm, platelet plug and coagulation working in sequence. ~hemostasis
+Von Willebrand factor|us2|Glues platelets to exposed collagen and carries factor VIII. ~willebrand
+Tissue factor|ad1|Starts the extrinsic clotting pathway when a vessel is damaged. ~tissue factor
+Prothrombin|uf2|Factor II, activated to its enzyme form by factor Xa.
+Thrombin|uk4|Turns a soluble plasma protein into fibrin and activates platelets.
+Fibrinogen|us2|Soluble plasma protein that is cut to form the mesh of a clot.
+Fibrin mesh|ug3|Insoluble net, stabilised by factor XIII, that holds a clot together. ~fibrin
+Plasmin|uk3|Enzyme that digests a clot into degradation products such as D-dimer.
+Antithrombin|ar2|Natural anticoagulant whose action is greatly boosted by heparin. ~antithrombin
+Protein C|ax2|Vitamin K dependent anticoagulant that inactivates factors Va and VIIIa.
+Clot retraction|ab2|Platelet contraction that shrinks a plug and pulls wound edges together.
+#Muscle tissue|muscle
+Sarcomere|ub4*|Contractile unit that runs from one Z line to the next. ~sarcomere
+Skeletal muscle fiber|ur3|Long, multinucleated, striated cell under voluntary control. ~skeletal muscle
+Cardiac muscle cell|ue4|Branched, striated cell with a central nucleus and involuntary rhythm. ~cardiac muscle
+Smooth muscle cell|ug2|Spindle-shaped cell without striations, found in vessel and gut walls. ~smooth muscle
+Myosin|u3|Thick filament whose heads split ATP and pull.
+Actin|u2|Thin filament that slides toward the centre of the sarcomere.
+Titin|us3|Giant spring protein that anchors the thick filament to the Z line.
+Troponin|ub2|Calcium-binding switch on the thin filament; a marker of heart damage.
+Tropomyosin|us1|Rod protein that covers binding sites on the thin filament at rest.
+Satellite cell|ue2|Stem cell under the basal lamina that repairs skeletal muscle. ~satellite cells
+Intercalated disc|ub3|Junction joining heart cells through desmosomes and gap junctions. ~intercalated
+Sarcoplasmic reticulum|ua2|Calcium store that surrounds each myofibril.
+T tubule|ur1|Membrane invagination that carries the action potential deep into a muscle fibre. ~transverse tubule
+Dystrophin|ug3|Links actin to the membrane; its absence causes Duchenne disease.
+#Nervous tissue|neuron
+Perineurium|us2|Sheath around a single nerve fascicle that acts as a diffusion barrier.
+Purkinje cell|uw4|Cerebellar neuron with a huge, fan-shaped dendritic tree. ~purkinje
+Pyramidal cell|uc3|Triangular excitatory neuron of the cerebral cortex. ~pyramidal
+Astrocyte|ue3|Star-shaped glia with end-feet on capillaries. ~astrocytes
+Oligodendrocyte|us3|Myelinates several axons at once in the central nervous system. ~oligodendrocytes
+Schwann cell|us2|Myelinates one segment of a single peripheral axon. ~schwann
+Microglia|uk2|Resident phagocytes of the brain, derived from monocyte precursors. ~microglia
+Ependymal cell|ue1|Ciliated cell that lines the ventricles of the brain. ~ependymal
+Node of Ranvier|ur1|Gap in the insulation of an axon where the action potential is renewed. ~ranvier
+Nissl bodies|ua2|Clumps of rough ER and ribosomes in the body of a neuron. ~nissl
+Myelin sheath|ar1|Lipid-rich wrapping that speeds up conduction along an axon. ~myelin
+#Stains and microscopy|slide
+Haematoxylin and eosin|ac2|Routine stain: nuclei turn blue and cytoplasm turns pink. ~eosin
+Periodic acid-Schiff|ac3|Stain that colours glycogen, mucus and basement membranes magenta. ~schiff
+Masson trichrome|ac3|Three-colour stain that separates muscle from collagen. ~trichrome
+Silver impregnation|ac2|Metallic stain that blackens reticular fibres and neurons. ~silver
+Electron microscope|ac5|Uses a beam of particles instead of light to show cell ultrastructure. ~electron microscop
+Light microscope|ac1|Bends visible rays through glass lenses to magnify thin sections. ~light microscop
+Tissue fixation|as1|First preparation step, often in formalin, that prevents autolysis. ~fixation
+Immunohistochemistry|ak5|Uses labelled antibodies to locate a protein in a section.

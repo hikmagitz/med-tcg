@@ -1,0 +1,132 @@
+@bioc|Biochemistry
+#Amino acids|molecule
+Glycine|ur1|The smallest amino acid, taking every third place in collagen.
+Alanine|ua1|Carries nitrogen from muscle to the liver, where it becomes glucose.
+Leucine|ua1|Branched-chain amino acid that is purely ketogenic.
+Proline|us1|Ring-shaped amino acid that puts kinks in an alpha helix.
+Tryptophan|uc2|Aromatic precursor of serotonin, melatonin and niacin.
+Tyrosine|ub2|Precursor of thyroid hormones, catecholamines and melanin.
+Phenylalanine|u2|Essential amino acid that builds up in phenylketonuria.
+Methionine|uh1|Sulfur amino acid coded by AUG, and a donor of methyl groups.
+Cysteine|us2|Its thiol group forms disulfide bridges.
+Histidine|ub1|Imidazole amino acid, a good buffer near pH 7 and the source of histamine.
+Glutamine|ue2|Safely transports ammonia in the blood toward kidney and gut.
+Arginine|uh2|Basic amino acid that yields urea and nitric oxide.
+Lysine|u1|Basic essential amino acid that is hydroxylated in collagen.
+Glutamate|ur2|Collects amino groups by transamination and is the source of GABA.
+#Peptides and proteins|protein
+Glutathione|us2|Tripeptide that protects red cells against peroxides.
+Alpha helix|ue2|Right-handed coil held together by hydrogen bonds within one chain.
+Beta sheet|ug2|Pleated arrangement of extended strands linked side by side. ~pleated
+Disulfide bridge|us1|Covalent bond between two sulfur-containing side chains. ~disulfide
+Myoglobin|ua2|Single-chain haem protein that stores oxygen in muscle.
+Albumin|ug4|Most abundant plasma protein; maintains oncotic pressure.
+Transferrin|uh2|Plasma protein that carries iron.
+Ferritin|ug3|Intracellular shell that stores iron.
+Ceruloplasmin|ux2|Copper-carrying plasma protein, low in Wilson disease.
+Haptoglobin|uh2|Binds free haemoglobin after red cells break down.
+Collagen triple helix|ug4|Three polypeptide chains twisted into a rope, rich in hydroxyproline. ~triple helix
+Protein denaturation|ar3|Loss of folded structure while peptide bonds stay intact. ~denaturation
+Isoelectric point|as2|The pH at which a molecule has no net charge. ~isoelectric
+#Enzymes|enzyme
+Active site|uk1|Pocket of an enzyme where substrate binds and reacts.
+Michaelis constant|ac2|Substrate concentration that gives half of maximal velocity. ~michaelis
+Competitive inhibitor|ug2|Raises apparent Km but leaves Vmax unchanged. ~competitive inhib
+Noncompetitive inhibitor|ar3|Lowers Vmax while Km stays the same. ~competitive inhib
+Allosteric regulation|ub3|Control of an enzyme by a molecule binding away from its catalytic pocket. ~allosteric
+Zymogen|uf2|Inactive precursor that is switched on by cleavage. ~zymogen
+Isoenzymes|ac2|Different protein forms that catalyse the same reaction. ~isoenzyme
+Pepsin|uk2|Stomach protease that works best near pH 2.
+Trypsin|uk3|Pancreatic protease that cuts after lysine and arginine and activates other enzymes.
+Pancreatic amylase|ua2|Splits starch in the small intestine; its blood level rises in pancreatitis. ~amylase
+Pancreatic lipase|uk3|Splits dietary fat into fatty acids and monoglycerides. ~lipase
+Lactase|ua1|Brush border enzyme whose loss makes milk sugar hard to digest.
+Creatine kinase|ur2|Muscle enzyme whose MB form points to heart damage. ~creatine kinase
+Lactate dehydrogenase|ue3|Tetramer with five forms that interconverts pyruvate and its reduced product. ~lactate dehydrogenase
+Alkaline phosphatase|u2|Enzyme raised in cholestasis and in bone growth. ~alkaline phosphatase
+Alanine aminotransferase|uk2|Transferase that is a fairly specific marker of liver cell injury. ~alanine
+#Vitamins|vitamin
+Vitamin A|uh2|Retinal, one of its forms, is needed for rhodopsin; lack causes night blindness.
+Vitamin D|ub4|Made in sunlit skin and activated in liver and kidney to raise calcium.
+Vitamin E|us2|Tocopherol, the main fat-soluble antioxidant of membranes.
+Vitamin K|ug3|Needed to gamma-carboxylate clotting factors II, VII, IX and X.
+Thiamine|ae1|B1: its lack causes beriberi and Wernicke encephalopathy. ~thiamin
+Riboflavin|ab1|B2: yellow precursor of FMN and FAD.
+Niacin|ab2|B3: precursor of NAD; its lack causes pellagra.
+Pantothenic acid|ae1|B5: a building block of coenzyme A.
+Pyridoxine|ac2|B6: its phosphate form is the coenzyme of transamination.
+Biotin|ua1|B7: carries carbon dioxide in carboxylation reactions.
+Folic acid|aB3|B9: taken before conception to prevent neural tube defects. ~folic
+Cobalamin|ue3|B12: contains cobalt and needs intrinsic factor for absorption.
+Ascorbic acid|ax1|Vitamin C: its lack causes scurvy through weak collagen. ~ascorbic
+#Carbohydrate metabolism|cycle
+Glycolysis|ae1|Ten cytosolic steps that split glucose into two pyruvates.
+Hexokinase|ua1|Traps glucose in most cells by phosphorylating it.
+Glucokinase|ub2|Liver and beta-cell enzyme with low affinity that acts when glucose is high.
+Phosphofructokinase|ub3|Rate-limiting enzyme of the pathway that breaks glucose down to pyruvate. ~phosphofructokinase
+Pyruvate kinase|ua2|Catalyses the last ATP-yielding step on the way to pyruvate; its lack causes haemolysis.
+Pyruvate dehydrogenase|ua4|Mitochondrial complex that makes acetyl-CoA and needs five coenzymes.
+Lactic acid|ad2|Accumulates when tissues work without enough oxygen. ~lactic
+Cori cycle|ac3|Shuttle in which the liver turns muscle lactate back into glucose. ~cori
+Gluconeogenesis|ah3|Making of new glucose from lactate, glycerol and amino acids.
+Glycogen|ue4|Branched storage form of glucose in liver and muscle.
+Glycogen phosphorylase|uk3|Releases glucose 1-phosphate from storage granules. ~phosphorylase
+Glycogen synthase|ub2|Builds alpha-1,4 chains from UDP-glucose. ~glycogen synth
+Pentose phosphate pathway|ax3|Side route of glucose breakdown that supplies NADPH and nucleotide sugars. ~pentose
+Glucose 6-phosphate dehydrogenase|uf3|X-linked enzyme whose deficiency gives haemolysis after fava beans. ~phosphate dehydrogenase
+Glucose transporter GLUT4|ur2|Insulin-dependent carrier of muscle and fat. ~glut
+#Energy metabolism|mitochondrion
+Krebs cycle|ae4*|Mitochondrial loop that oxidises acetyl-CoA and yields NADH, FADH2 and GTP. ~krebs
+Acetyl-CoA|ua3|Two-carbon hub where sugar, fat and protein breakdown meet. ~acetyl
+Citrate synthase|ub2|Joins oxaloacetate with a two-carbon unit to open the mitochondrial cycle. ~citrate
+Electron transport chain|ae3|Inner membrane complexes that pump protons and end at oxygen. ~electron transport
+Cytochrome c|ur2|Small mobile electron carrier that also triggers apoptosis when released. ~cytochrome c
+Coenzyme Q|ux2|Ubiquinone, a lipid-soluble electron carrier. ~ubiquinone
+ATP synthase|ua5|Rotary enzyme driven by the return flow of protons. ~atp synth
+Uncoupling protein|ad2|Lets protons leak back so that energy is lost as heat. ~uncoupl
+Creatine phosphate|ae1|Rapid energy reserve for the first seconds of muscle work. ~phosphocreatine
+Cyanide|ut4|Poison that blocks cytochrome oxidase.
+#Lipid metabolism|lipid
+Triacylglycerol|ue3|Three fatty acids on glycerol: the main energy store of the body.
+Phospholipid|ug2|Amphipathic lipid that forms membrane bilayers. ~phospholipids
+Cholesterol|ug3|Steroid parent of bile acids, cortisol and sex hormones.
+HMG-CoA reductase|uk3|Rate-limiting step of sterol synthesis, blocked by statins. ~hmg
+Beta-oxidation|ae2|Cuts fatty acids two carbons at a time inside mitochondria. ~oxidation
+Carnitine|ur1|Shuttles long-chain fatty acids into mitochondria.
+Ketone bodies|ae3|Fuel made by the liver from fat during fasting. ~ketone
+Chylomicron|uf3|Largest lipoprotein, carrying dietary fat from the intestine. ~chylomicrons
+VLDL|u3|Lipoprotein that exports triacylglycerol made by the liver.
+LDL|uk2|Lipoprotein that delivers cholesterol to tissues and promotes atheroma.
+HDL|uh3|Lipoprotein that carries cholesterol back to the liver.
+Bile acids|ad3|Detergents made in the liver that emulsify dietary fat. ~bile acid
+Lipoprotein lipase|ud3|Capillary enzyme that unloads fatty acids from circulating particles.
+#Nitrogen metabolism|cycle
+Urea cycle|ax4|Liver pathway that turns toxic ammonia into a soluble waste product.
+Transamination|ab1|Transfer of an amino group to a keto acid.
+Carbamoyl phosphate|ua1|First product of the liver pathway that disposes of ammonia. ~carbamoyl
+Creatinine|uf1|Muscle waste product used to estimate kidney filtration.
+Uric acid|uk2|End product of purine breakdown that crystallises in gout.
+Phenylketonuria|cf3|Inherited lack of a hydroxylase, screened with a heel-prick test and treated by diet.
+#Haem metabolism|blood
+Haem|ua2|Porphyrin ring holding ferrous iron. ~heme
+Delta-aminolevulinic acid|ad1|First porphyrin precursor, made from glycine and succinyl-CoA. ~aminolevulin
+Bilirubin|uk2|Yellow pigment from red cell breakdown that causes jaundice.
+Biliverdin|uf1|Green pigment formed when the porphyrin ring is opened.
+Urobilinogen|u1|Colourless product made from bile pigment by gut bacteria.
+Porphyria|cw3|Inherited defect of pigment synthesis, sometimes with skin that blisters in sunlight.
+#Hormones|hormone
+Insulin|ab4*|Beta-cell hormone that lowers blood glucose and promotes storage.
+Glucagon|ur2|Alpha-cell hormone that raises blood glucose through cAMP in the liver.
+Adrenaline|aB4|Medullary catecholamine of the fight-or-flight response. ~epinephrine
+Cortisol|ue3|Stress glucocorticoid that raises glucose and dampens inflammation.
+Aldosterone|ab2|Mineralocorticoid that retains sodium and excretes potassium.
+Thyroxine|aB3|Iodine-containing T4, converted in tissues to its more active form.
+Growth hormone|ub3|Anterior pituitary hormone that acts largely through IGF-1.
+Parathyroid hormone|uk2|Raises blood calcium by mobilising it from bone. ~parathyroid
+Calcitonin|as1|Thyroid C-cell hormone that opposes bone resorption.
+Antidiuretic hormone|ah2|Vasopressin: makes collecting ducts take back water. ~vasopressin
+Oxytocin|uh2|Contracts the uterus in labour and ejects milk.
+Prolactin|ah2|Pituitary hormone of milk production, held down by dopamine.
+Oestradiol|ub3|Main ovarian steroid of the follicular phase. ~estradiol
+Progesterone|ah3|Corpus luteum steroid that maintains the endometrium.
+Testosterone|u3|Leydig cell steroid that drives male sexual development.

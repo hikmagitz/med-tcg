@@ -1,0 +1,134 @@
+@micr|Microbes & Immunity
+#Gram-positive cocci|cocci
+Staphylococcus aureus|uk5*|Coagulase-positive cluster-former that causes abscesses and endocarditis. ~s. aureus
+Staphylococcus epidermidis|us2|Skin commensal that builds biofilm on catheters and prostheses. ~s. epidermidis
+Staphylococcus saprophyticus|u1|Coagulase-negative cause of cystitis in young women. ~s. saprophyticus
+MRSA|ux4|Altered penicillin-binding protein, encoded by mecA, defeats most beta-lactams.
+Streptococcus pyogenes|uk4|Group A, beta-haemolytic cause of tonsillitis and scarlet fever. ~s. pyogenes
+Streptococcus agalactiae|uk2|Group B coccus that threatens newborns with sepsis and meningitis. ~s. agalactiae
+Streptococcus pneumoniae|us3|Encapsulated, lancet-shaped diplococcus that is alpha-haemolytic. ~s. pneumoniae
+Viridans streptococci|uf2|Mouth residents that can cause subacute endocarditis. ~viridans
+Enterococcus faecalis|ux3|Gut coccus that grows in bile and high salt. ~enterococc
+#Gram-positive rods|rods
+Clostridium tetani|uw4|Drumstick-shaped spore-former whose toxin causes lockjaw.
+Clostridium botulinum|uw5|Its toxin blocks acetylcholine release: descending flaccid paralysis.
+Clostridium perfringens|uk4|Cause of gas gangrene, with a double zone of haemolysis.
+Clostridioides difficile|uf3|Causes colitis after antibiotics, through toxins A and B.
+Bacillus anthracis|ut5|Spore-former that causes a black, painless skin eschar.
+Bacillus cereus|u2|Food poisoning from reheated rice.
+Corynebacterium diphtheriae|uk3|Club-shaped rod whose toxin produces a throat pseudomembrane. ~diphtheriae
+Listeria monocytogenes|ur3|Grows in the refrigerator and threatens pregnancy. ~listeria
+Lactobacillus|uh1|Keeps the vaginal pH acidic as a normal resident.
+#Gram-negative diplococci|cocci
+Neisseria meningitidis|uk5|Capsulated diplococcus that causes meningitis with a petechial rash. ~meningitidis
+Neisseria gonorrhoeae|ur3|Piliated diplococcus that causes urethritis and neonatal conjunctivitis. ~gonorrhoeae
+Moraxella catarrhalis|u1|Diplococcus of the airways that causes otitis media. ~moraxella
+#Enteric rods|rods
+Escherichia coli|ur3|Lactose-fermenting, indole-positive gut resident and top cause of urinary infection.
+E. coli O157:H7|uk5|Shiga toxin producer linked to haemolytic uraemic syndrome. ~o157
+ETEC|uw2|Cause of travellers' diarrhoea through heat-labile and heat-stable toxins.
+Klebsiella pneumoniae|ug4|Mucoid, capsulated rod that infects the lungs of frail patients. ~klebsiella
+Proteus mirabilis|ur3|Swarming, urease-positive rod associated with struvite stones. ~proteus
+Salmonella Typhi|ud4|Human-only cause of enteric fever, best found by blood culture. ~typhi
+Salmonella Enteritidis|u2|Foodborne H2S producer often traced to eggs and poultry. ~enteritidis
+Shigella|uk3|Non-motile cause of bacillary dysentery with a very low infective dose.
+Serratia marcescens|u2|Hospital rod that can make a red pigment called prodigiosin. ~serratia
+Yersinia pestis|ut6*|Safety-pin shaped cause of plague, spread by rat fleas. ~yersinia
+Yersinia enterocolitica|u2|Cold-loving rod with bull's-eye colonies on CIN agar. ~yersinia
+Enterobacter|ux2|Motile lactose fermenter with an inducible AmpC beta-lactamase.
+Citrobacter|u1|Slow lactose fermenter that uses citrate and makes H2S.
+#Other gram-negative rods|rods
+Pseudomonas aeruginosa|ux5|Oxidase-positive rod with blue-green pigment and a grape-like smell. ~pseudomonas
+Haemophilus influenzae|us3|Small rod that needs factors X and V on chocolate agar. ~influenzae
+Bordetella pertussis|uw3|Cause of whooping cough. ~pertussis
+Legionella pneumophila|ux3|Water-tower rod that causes a severe pneumonia. ~legionella
+Acinetobacter baumannii|ux4|Multiresistant coccobacillus of intensive care units. ~acinetobacter
+#Curved and spiral bacteria|spiral
+Vibrio cholerae|uk4|Comma-shaped cause of rice-water stools; yellow on TCBS agar. ~cholerae
+Campylobacter jejuni|ur2|Seagull-shaped, microaerophilic cause of gastroenteritis from poultry. ~campylobacter
+Helicobacter pylori|ue3|Urease-producing spiral that causes peptic ulcer. ~pylori
+Treponema pallidum|ut4|Spirochaete of syphilis, too thin for ordinary light microscopy. ~treponema
+Borrelia burgdorferi|uw3|Tick-borne spirochaete that causes Lyme disease. ~borrelia
+#Atypical and acid-fast|rods
+Mycobacterium tuberculosis|ug6*|Acid-fast rod with a waxy wall that causes caseating granulomas. ~tuberculosis
+Mycobacterium leprae|ug3|Acid-fast rod that infects cool skin and nerves and has never grown on media. ~leprae
+Mycoplasma pneumoniae|ux2|Bacterium without a cell wall, so penicillin does nothing. ~mycoplasma
+Chlamydia trachomatis|ud3|Obligate intracellular agent of trachoma and genital infection. ~chlamydia
+#Viruses|virus
+HIV|ud6*|Retrovirus that targets CD4 cells through gp120.
+Influenza virus|ur4|Segmented RNA genome that shifts and drifts every season. ~influenza
+Hepatitis B virus|ud4|Partly double-stranded DNA agent, prevented by a surface antigen vaccine. ~hepatitis b
+Herpes simplex virus|ue3|Hides in sensory ganglia and returns as cold sores. ~herpes simplex
+Epstein-Barr virus|ue3|Infects B cells and causes infectious mononucleosis. ~epstein
+Bacteriophage|ur2|Virus that infects bacteria and can carry their genes. ~bacteriophages
+#Fungi and parasites|yeast
+Candida albicans|ue2|Yeast that causes thrush and forms germ tubes. ~candida
+Plasmodium falciparum|ud5|Mosquito-borne parasite of red cells that causes severe malaria. ~plasmodium
+#Bacterial structure|cell
+Peptidoglycan|ug3|Mesh of sugars and peptides that is thick in gram-positive walls.
+Lipopolysaccharide|uk4|Outer membrane molecule whose lipid A acts as endotoxin.
+Capsule|us2|Slimy polysaccharide coat that blocks phagocytosis.
+Endospore|ux4|Dormant form that survives boiling and drying. ~spore
+Flagellum|ur1|Rotating filament that moves a bacterium. ~flagella
+Pili|ur1|Hair-like structures for attachment and gene transfer.
+Plasmid|uc2|Small circular DNA that often carries resistance genes.
+Biofilm|ug4|Community embedded in slime that shelters bacteria from antibiotics.
+Protein A|us2|Staphylococcal wall protein that binds the Fc part of IgG.
+Coagulase|uk1|Enzyme that clots plasma and marks the main pathogenic staphylococcus.
+Siderophore|ud1|Molecule released by microbes to steal iron. ~siderophores
+#Bacterial genetics|dna
+Conjugation|ac2|Gene transfer through direct contact with a sex pilus.
+Transformation|ab2|Uptake of naked DNA from the surroundings.
+Transduction|ac2|Gene transfer carried out by a phage.
+Transposon|ar2|Jumping gene that moves between DNA sites. ~transposons
+Beta-lactamase|us3|Enzyme that breaks the ring of penicillins. ~lactamase
+Superantigen|aa5|Toxin that activates huge numbers of T cells at once. ~superantigens
+#Laboratory|petri
+Gram stain|ac1|Crystal violet, iodine, alcohol, then a red counterstain. ~gram
+Ziehl-Neelsen stain|ac2|Hot fuchsin method that shows acid-fast rods in red. ~ziehl
+Blood agar|ac2|Enriched medium that reveals patterns of haemolysis.
+Chocolate agar|ac2|Heated blood medium that releases factors X and V.
+MacConkey agar|ac2|Selective medium where lactose fermenters turn pink. ~macconkey
+Mannitol salt agar|ac2|Selective medium on which the pathogenic staphylococcus turns yellow. ~mannitol
+Catalase test|ac1|Bubbles in peroxide separate staphylococci from streptococci. ~catalase
+Oxidase test|ac1|Purple colour shows cytochrome c activity, as in Neisseria. ~oxidase
+Antibiogram|ac3|Tests which antibiotics stop the growth of an isolate. ~susceptibility
+MALDI-TOF|ac4|Identifies a colony in minutes from its protein mass spectrum. ~maldi
+Autoclave|aa7|Sterilises with pressurised steam at 121 degrees Celsius.
+Disinfection|aa3|Kills most microbes on objects but not necessarily spores.
+Antisepsis|ax1|Reduces microbes on living tissue.
+#Innate immunity|antibody
+Skin barrier|ug2|Dry, acidic, constantly shedding first line of defence. ~barrier
+Lysozyme|uk1|Enzyme of tears and saliva that cuts peptidoglycan.
+Complement C3|ub3|Central protein of a cascade; its b fragment opsonises microbes. ~c3
+Membrane attack complex|ak4|C5b to C9 punch a pore in the target.
+Phagocytosis|ak3|Engulfing of a particle into a vacuole that fuses with lysosomes.
+Natural killer cell|uk4|Lymphocyte that destroys cells lacking MHC class I. ~natural killer
+Dendritic cell|uc3|Best antigen presenter, linking innate and adaptive defence. ~dendritic
+Interferon|as2|Cytokine that warns neighbouring cells of a virus. ~interferons
+Opsonisation|ab1|Coating of microbes to make them easier to engulf. ~opsoni
+Acute inflammation|aa3|Redness, heat, swelling, pain and loss of function. ~inflammation
+#Adaptive immunity|antibody
+IgG|us3|Most abundant antibody in serum and the one that crosses the placenta.
+IgM|ug3|First antibody of a primary response, a pentamer.
+IgA|us2|Antibody of secretions, a dimer in tears, saliva and milk.
+IgE|uk2|Antibody of allergy and worm infection, bound to mast cells.
+IgD|u1|Antibody found mainly on the surface of naive B cells.
+Helper T cell|ub4|CD4 lymphocyte that coordinates B cells and macrophages. ~cd4
+Cytotoxic T cell|uk5|CD8 lymphocyte that kills infected cells with perforin. ~cd8
+MHC class I|uc2|Shows internal peptides on nearly every nucleated cell. ~mhc
+Memory cell|uc3|Long-lived lymphocyte that makes the second response faster. ~memory
+Vaccine|ug3|Trains the immune system without causing the disease. ~vaccin
+Agglutination|as1|Clumping of particles by antibodies, used in blood typing.
+ELISA|ac3|Plate test in which an enzyme-linked antibody makes a colour.
+#Antimicrobials|pill
+Penicillin|uk3|Beta-lactam discovered by Alexander Fleming in 1928.
+Ceftriaxone|ad4|Third-generation cephalosporin used in meningitis and gonorrhoea.
+Vancomycin|uk5|Glycopeptide used against resistant staphylococci.
+Gentamicin|ad3|Aminoglycoside that can harm the kidney and the inner ear.
+Doxycycline|ad2|Tetracycline taken for chlamydia; it can stain growing teeth.
+Azithromycin|ad3|Macrolide with a long tissue half-life.
+Ciprofloxacin|ad4|Fluoroquinolone that blocks DNA gyrase.
+Metronidazole|ad3|Active against anaerobes; avoid alcohol while taking it.
+Rifampicin|ad3|Tuberculosis drug that turns urine and tears orange. ~rifamp
+Isoniazid|ad2|Tuberculosis drug that can deplete vitamin B6.

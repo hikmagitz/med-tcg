@@ -1,0 +1,155 @@
+@clin|Clinical Medicine
+#First aid|firstaid
+Cardiopulmonary resuscitation|ah6*|Thirty chest compressions to two breaths, at 100 to 120 a minute. ~cardiopulmonary resuscitation
+Defibrillator|ub5|Delivers a shock to stop a chaotic heart rhythm. ~defibrillat
+Golden hour|ae3|Critical early period in which rapid care saves trauma patients.
+Polytrauma|cb4|Injuries in at least two body areas, at least one of them life-threatening.
+Jaw thrust|ax1|Opens the airway without tilting a possibly injured neck. ~jaw thrust
+Endotracheal intubation|uh4|Tube passed between the vocal cords to secure the airway. ~intubation
+Tracheostomy|ue4|Surgical opening in the windpipe below the larynx.
+Tourniquet|us1|Tight band that stops life-threatening limb bleeding.
+Compression bandage|uh2|First-line dressing for most external bleeding. ~bandage
+Splint|ug2|Holds a broken limb still during transport. ~splint
+Cervical collar|ug3|Rigid support that limits neck movement after an accident. ~collar
+Blood transfusion|ue5|Donor red cells given after cross-matching. ~transfusion
+Triage|ur1|Sorting of casualties by urgency.
+Glasgow Coma Scale|uc2|Scores eye, verbal and motor responses from 3 to 15. ~glasgow
+Intravenous fluids|ah3|Crystalloid given to restore circulating volume. ~intravenous fluid
+Chest tube|uk3|Drain placed in the pleural space for air or blood.
+Burn dressing|us2|Sterile cover applied after cooling a scald under running water. ~burn
+#Trauma|bone
+Colles fracture|cw2|Distal radius break with dorsal tilt after a fall on an outstretched hand. ~colles
+Femoral neck fracture|cf4|Hip break in older people that can cut off blood to the head. ~femoral neck
+Open fracture|cb4|Broken bone that communicates with a skin wound. ~open fracture
+Greenstick fracture|cw1|Incomplete break in a child's flexible bone. ~greenstick
+Shoulder dislocation|cw2|Usually anterior, with a risk to the axillary nerve. ~dislocation
+Ankle sprain|cw1|Inversion injury that usually tears the anterior talofibular ligament. ~sprain
+Compartment syndrome|cb4|Rising pressure in a closed muscle space, with pain out of proportion.
+Tension pneumothorax|cb5|Trapped pleural air that shifts the mediastinum and needs instant decompression.
+Cardiac tamponade|cb5|Fluid around the heart: hypotension, muffled sounds and distended neck veins. ~tamponade
+Epidural haematoma|cb5|Lens-shaped bleed from the middle meningeal artery, after a lucid interval. ~epidural
+Subdural haematoma|cb4|Crescent-shaped bleed from torn bridging veins. ~subdural
+Concussion|cw2|Brief disturbance of brain function after a blow, with normal imaging.
+Fat embolism|cb3|Droplets from a long bone fracture reach the lungs and brain.
+Hypovolaemic shock|aa6|Circulatory failure after major loss of blood or fluid. ~hypovolemic
+Whiplash|cf1|Neck strain after sudden acceleration and deceleration.
+#Heart and vessel disease|heart
+Myocardial infarction|ak7*|Death of heart muscle after coronary occlusion, with a rise in troponin.
+Angina pectoris|cf2|Chest tightness on exertion that eases with rest. ~angina
+Heart failure|cf5|Pump weakness with breathlessness, oedema and raised BNP.
+Hypertension|cb3|Persistent pressure of 140/90 mmHg or more in the clinic.
+Atherosclerosis|ug4|Lipid plaques that slowly narrow arteries.
+Aortic stenosis|cf3|Narrowed outflow valve with syncope, angina and a systolic murmur.
+Mitral stenosis|cf3|Diastolic rumble, most often a late result of rheumatic fever.
+Rheumatic fever|cb3|Immune reaction after streptococcal pharyngitis that can scar heart valves.
+Infective endocarditis|cb4|Fever and a new murmur from vegetations on a valve. ~endocarditis
+Tetralogy of Fallot|cw4|Four-part heart defect that causes cyanotic spells. ~fallot
+Deep vein thrombosis|uf3|Swollen, painful calf after immobility or surgery. ~venous thrombosis
+Pulmonary embolism|ad5|Clot lodged in the lung with sudden breathlessness.
+Varicose veins|cf1|Dilated, twisted superficial vessels with faulty valves. ~varic
+Septic shock|aa7|Infection with low pressure despite fluids and raised lactate.
+Anaphylaxis|aa5|Sudden, severe allergic reaction that needs intramuscular adrenaline. ~anaphyla
+#Lung disease|lung
+Asthma|cf3|Reversible airway narrowing with wheeze.
+COPD|cf4|Fixed airflow limitation, mostly from smoking. ~chronic obstructive
+Emphysema|cf3|Destroyed alveolar walls with loss of elastic recoil.
+Pneumonia|cb3|Infection that fills alveoli with exudate.
+Pulmonary fibrosis|cf4|Stiff, scarred lungs with a restrictive pattern. ~fibrosis
+Pleural effusion|cw2|Fluid between the two layers around the lung.
+Lung cancer|ue6|Malignancy of the airways that kills more people than any other, strongly linked to tobacco. ~lung cancer
+Neonatal respiratory distress|cw3|Surfactant lack in a premature baby. ~respiratory distress
+#Digestive disease|organ
+Peptic ulcer|cb2|Mucosal defect linked to H. pylori and NSAIDs. ~peptic
+Gastro-oesophageal reflux|cf1|Heartburn from acid passing back through a weak sphincter. ~reflux
+Acute appendicitis|cb3|Pain that moves from the navel to the right iliac fossa. ~appendicitis
+Acute pancreatitis|cb4|Severe epigastric pain with raised lipase, often from gallstones or alcohol. ~pancreatitis
+Gallstones|uk1|Biliary deposits, mostly cholesterol, that cause colic. ~gallstone
+Cirrhosis|uf5|End-stage liver scarring with nodules and portal hypertension.
+Oesophageal varices|cb4|Dilated portocaval veins that can bleed massively. ~varices
+Crohn disease|cb3|Patchy, transmural inflammation anywhere from mouth to anus. ~crohn
+Ulcerative colitis|cb3|Continuous mucosal inflammation that starts in the rectum.
+Coeliac disease|cf2|Immune reaction to gluten that flattens intestinal villi. ~celiac disease
+Colorectal cancer|ud5|Often grows from adenomatous polyps; screened by stool test or colonoscopy. ~colorectal
+Inguinal hernia|cw1|Bulge above the groin crease, direct or indirect. ~inguinal hernia
+Haemorrhoids|cb1|Swollen anal cushions that bleed bright red. ~hemorrhoid
+#Endocrine and metabolic disease|hormone
+Type 1 diabetes|cb4|Autoimmune destruction of beta cells that requires insulin. ~diabetes
+Type 2 diabetes|cf3|Insulin resistance, common with excess weight, often treated first with metformin. ~diabetes
+Diabetic ketoacidosis|cb5|Acetone breath, deep breathing and high glucose. ~ketoacidosis
+Hypoglycaemia|as2|Sweating, tremor and confusion relieved by sugar. ~hypoglycemia
+Graves disease|cb3|Autoimmune hyperthyroidism with bulging eyes. ~graves
+Hypothyroidism|cf3|Fatigue, cold intolerance, weight gain and a high TSH.
+Cushing syndrome|cw3|Moon face, central obesity and purple striae from excess cortisol. ~cushing
+Addison disease|cf3|Adrenal insufficiency with bronzed skin and low blood pressure. ~addison
+Acromegaly|cw3|Large hands and jaw from excess growth hormone in an adult.
+Gout|cb2|Urate crystals that inflame the big toe joint.
+#Kidney and urinary disease|kidney
+Kidney stones|uk2|Colicky flank pain, most often from calcium oxalate. ~stones
+Urinary tract infection|cb2|Dysuria and frequency, usually from E. coli.
+Nephrotic syndrome|cf4|Heavy proteinuria, low albumin and oedema. ~nephrotic
+Acute kidney injury|cw4|Sudden rise in creatinine, often with a fall in urine output. ~acute renal
+Haemodialysis|ud4|Machine filtering of blood through a semipermeable membrane. ~dialysis
+Benign prostatic hyperplasia|cf2|Common cause of a weak stream in older men. ~prostatic hyper
+#Joint and sport disease|joint
+Osteoarthritis|ug4|Wear of cartilage with osteophytes and pain on use.
+Rheumatoid arthritis|cb4|Symmetrical autoimmune synovitis with morning stiffness.
+Osteoporosis|cw3|Low bone mass with a risk of vertebral collapse.
+Carpal tunnel syndrome|cw1|Night tingling in the thumb, index and middle fingers. ~carpal tunnel
+Rotator cuff tear|cw2|Weak and painful arm abduction after overuse or injury. ~rotator cuff
+Tennis elbow|cw1|Lateral epicondylitis from repeated wrist extension.
+Achilles tendon rupture|cw3|Sudden snap at the heel with a positive Thompson test. ~achilles
+Herniated disc|cw3|Displaced nucleus pulposus that presses on a nerve root. ~herniat
+Scoliosis|cw2|Sideways curve of the spine with rotation of the vertebrae.
+Plantar fasciitis|cf1|Heel pain that is worst with the first steps of the day. ~plantar fascii
+Clubfoot|cw1|Newborn deformity treated with serial Ponseti casts. ~clubfoot
+Lachman test|ac1|Checks the ACL with the knee bent about 20 to 30 degrees. ~lachman
+Stress fracture|cw2|Tiny crack caused by repeated loading, as in runners. ~stress fracture
+#Medicines|pill
+Aspirin|ur1|Irreversible cyclooxygenase blocker that stops platelets from clumping.
+Paracetamol|uh1|Common painkiller that damages the liver in overdose. ~acetaminophen
+Ibuprofen|ax1|NSAID that relieves pain and fever but can irritate the stomach.
+Morphine|uw3|Strong opioid; naloxone reverses an overdose.
+Naloxone|ur2|Antidote that displaces opioids from their receptors.
+Atropine|ab2|Muscarinic blocker that speeds a slow heart.
+Digoxin|ub3|Foxglove glycoside that blocks the sodium pump.
+Metoprolol|ug2|Beta-1 selective blocker that slows the heart.
+Captopril|uh2|ACE inhibitor whose typical side effect is a dry cough.
+Losartan|ue2|Angiotensin receptor blocker that seldom causes cough.
+Furosemide|ur3|Loop diuretic that clears oedema quickly.
+Spironolactone|us3|Potassium-sparing diuretic that blocks aldosterone.
+Warfarin|uk3|Vitamin K antagonist monitored by the INR.
+Heparin|us2|Fast-acting anticoagulant reversed by protamine.
+Nitroglycerin|ur2|Sublingual nitrate that eases angina within minutes.
+Atorvastatin|ue4|Lowers LDL by blocking HMG-CoA reductase.
+Metformin|ug3|Biguanide that reduces glucose output by the liver.
+Salbutamol|ae1|Inhaled beta-2 agonist that opens the airways. ~albuterol
+Prednisone|ub4|Oral glucocorticoid that calms inflammation.
+Omeprazole|ug2|Proton pump inhibitor that lowers gastric acid.
+Diazepam|as3|Long-acting GABA enhancer that stops seizures and eases anxiety.
+Fluoxetine|uh3|SSRI used in depression.
+Lidocaine|uw2|Local anaesthetic that blocks sodium channels.
+Methotrexate|ut4|Folate antagonist used in cancer and arthritis.
+#Diagnostics|scan
+Chest X-ray|ac2|First image for breathlessness or suspected pneumonia. ~chest x-ray
+Computed tomography|uc4|Rotating X-ray beams rebuilt into cross-sections. ~computed tomography
+Magnetic resonance imaging|ux6|Uses a strong field and radio waves, not ionising radiation. ~magnetic resonance
+Ultrasound|uc2|Images made with high-frequency sound, safe in pregnancy.
+Echocardiography|uc3|Moving pictures of heart valves and walls made with sound.
+Lumbar puncture|ac3|Needle at L3-L4 or L4-L5 to sample cerebrospinal fluid.
+Biopsy|ak3|Tissue sample examined under the microscope.
+Complete blood count|ac1|Routine test that gives haemoglobin, leukocytes and platelets.
+C-reactive protein|ac1|Liver-made marker that rises quickly in inflammation. ~c-reactive
+Arterial blood gas|ac2|Shows pH, oxygen and carbon dioxide from one sample. ~blood gas
+Stethoscope|uc1|Invented by Laennec to listen to the chest.
+Colonoscopy|uk4|Flexible camera examination of the large bowel.
+#Public health and history|book
+Prevalence|ac1|All existing cases in a population at a given time.
+Incidence|ac1|New cases in a population during a given period.
+Sensitivity|ac2|Share of sick people whom a test correctly finds.
+Specificity|ac2|Share of healthy people whom a test correctly clears.
+Randomised controlled trial|ac5|Allocates treatment by chance to limit bias. ~controlled trial
+Mass screening|aB3|Testing of people without symptoms to find disease early. ~screening
+Hand washing|ux2|Simple habit that Semmelweis showed prevents childbed fever. ~washing
+Informed consent|us2|Voluntary agreement given after clear explanation of risks.
+Hippocrates|ub5*|Greek physician of Kos linked with a famous medical oath.
+Andreas Vesalius|uc5*|Author of De humani corporis fabrica, published in 1543. ~vesalius

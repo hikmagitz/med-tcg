@@ -1,0 +1,27 @@
+{
+  "name": "med-tcg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cards": "node scripts/build-cards.mjs",
+    "dev": "npm run cards && next dev",
+    "build": "npm run cards && next build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run cards && vitest run"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

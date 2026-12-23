@@ -1,0 +1,125 @@
+@phys|Physiology
+#Heart|heart
+Left ventricle|u6*|Thick-walled chamber that ejects blood into the aorta.
+Right ventricle|u3|Thin-walled chamber that pumps into the low-pressure pulmonary circuit.
+Left atrium|u2|Receives oxygenated blood from four pulmonary veins.
+Right atrium|u2|Receives venous blood from both caval veins and the coronary sinus.
+Mitral valve|us3|Two-leaflet valve between the left atrium and the left ventricle.
+Tricuspid valve|us2|Three-leaflet valve on the right side of the heart.
+Aortic valve|us3|Semilunar valve that closes at the start of diastole with the second sound.
+Pulmonary valve|us2|Semilunar valve at the outlet of the right ventricle.
+Sinoatrial node|ub5*|Natural pacemaker, firing at about 60 to 100 beats a minute. ~sinoatrial
+Atrioventricular node|us3|Delays the impulse so that the atria can empty first. ~atrioventricular
+Bundle of His|ur2|Only normal electrical bridge from the atria to the ventricles. ~bundle
+Purkinje fibers|ur3|Fastest conducting fibres, spreading the impulse through the ventricles.
+Pericardium|ug3|Double-walled sac that anchors the heart and limits overfilling.
+Endocardium|us1|Smooth inner lining of the heart chambers.
+Papillary muscle|us2|Tightens the chordae tendineae so that valves do not prolapse. ~papillary
+Coronary arteries|uh3|Feed the myocardium, mainly during diastole.
+#Cardiac function|heart
+Cardiac output|ud4|Heart rate multiplied by stroke volume, about 5 litres a minute at rest.
+Stroke volume|ab1|Volume ejected by a ventricle in one beat, about 70 ml.
+Ejection fraction|ac2|Share of the end-diastolic volume pumped out, normally above 50 percent.
+Preload|ab2|Stretch of the ventricle at the end of filling.
+Afterload|ar2|Resistance the ventricle must overcome to eject blood.
+Contractility|ur3|Force of the myocardium independent of load; raised by adrenaline.
+Frank-Starling law|aB4|The more the heart fills, the harder it contracts. ~starling
+Systole|ur4|Phase of the cardiac cycle in which the ventricles contract.
+Diastole|ue3|Phase of the cardiac cycle in which the ventricles relax and fill.
+Isovolumetric contraction|as2|All valves are closed while ventricular pressure climbs. ~isovolum
+First heart sound|as1|Produced by closure of the atrioventricular valves. ~heart sound
+Second heart sound|as1|Produced by closure of the semilunar valves. ~heart sound
+Atrial kick|ad1|Late filling boost that is lost in fibrillation. ~atrial contraction
+Cardiac syncytium|aB3|Gap junctions let the whole muscle mass contract as one unit. ~syncytium
+Automaticity|ae1|Ability of pacemaker cells to depolarise without outside stimulus.
+Refractory period|as2|Time in which a new stimulus cannot start another beat. ~refractory
+#Electrocardiogram|ecg
+P wave|ur1|Atrial depolarisation, the first deflection of each cycle.
+QRS complex|ur3|Ventricular depolarisation, normally shorter than 0.12 seconds.
+T wave|uh1|Ventricular repolarisation, peaked in hyperkalaemia.
+PR interval|as1|Time from atrial activation to ventricular activation, 0.12 to 0.20 seconds. ~p-r
+QT interval|as2|Duration of ventricular depolarisation plus repolarisation. ~qt
+ST segment|ac2|Its elevation suggests acute transmural ischaemia. ~st
+Bundle branch block|cw3|Widens the QRS beyond 0.12 seconds with an rSR' or notched pattern. ~bundle b
+First-degree AV block|cw1|Constant PR interval beyond 0.20 seconds with every beat conducted. ~av block
+Mobitz I block|cw2|PR interval lengthens until one beat is dropped: the Wenckebach pattern. ~mobitz i
+Mobitz II block|cw3|Beats drop suddenly while the PR interval stays constant. ~mobitz ii
+Complete heart block|cf4|Atria and ventricles beat independently, sometimes with Adams-Stokes syncope. ~complet
+Atrial fibrillation|cf4|Irregularly irregular rhythm without P waves. ~fibrillation
+Ventricular fibrillation|ak6|Chaotic rhythm without output that needs a defibrillator. ~fibrillation
+Wolff-Parkinson-White|cw3|Accessory pathway with a short PR interval and a delta wave. ~wpw
+Left ventricular hypertrophy|cw3|Suggested by a Sokolow-Lyon index above 35 mm. ~lvh
+#Circulation|vessel
+Arteriole|us2|Small muscular vessel that is the main site of peripheral resistance. ~arterioles
+Capillary|uh1|Single-layered vessel where exchange with tissue takes place. ~capillaries
+Vein|ue2|Low-pressure capacitance vessel that holds most of the blood volume. ~veins
+Endothelium|uh3|Inner vessel lining that releases nitric oxide and prostacyclin.
+Nitric oxide|uh2|Gas from the vessel lining that relaxes smooth muscle through cGMP.
+Endothelin|uk2|Powerful vasoconstrictor peptide made by the vessel lining.
+Prostacyclin|ah1|Prostaglandin that widens vessels and stops platelets from clumping.
+Mean arterial pressure|ac1|Diastolic pressure plus one third of the pulse pressure. ~mean arterial
+Pulse pressure|ad1|Difference between systolic and diastolic values.
+Poiseuille law|ac2|Resistance falls with the fourth power of the radius. ~poiseuille
+Laminar flow|ab1|Smooth, layered movement of blood, fastest in the centre of a vessel. ~laminar
+Turbulent flow|ad2|Disordered movement at a high Reynolds number, heard as a murmur or bruit. ~turbulent
+Oncotic pressure|ah1|Pull of plasma proteins that keeps water inside capillaries. ~oncotic
+Baroreceptor reflex|ug2|Carotid sinus and aortic arch sensors correct pressure within seconds. ~baroreceptor
+Chemoreceptor reflex|ua2|Carotid and aortic bodies answer low oxygen and high carbon dioxide. ~chemoreceptor
+Renin|ua2|Enzyme from juxtaglomerular cells that cuts angiotensinogen.
+Angiotensin II|uk4|Octapeptide that constricts vessels and triggers aldosterone release.
+Venous return|ah2|Flow back to the heart, helped by the muscle pump and by breathing in.
+#Cardiac peptides|hormone
+Atrial natriuretic peptide|ub3|28-amino acid hormone released when the atria are stretched. ~atrial natriuretic
+B-type natriuretic peptide|uc3|Ventricular hormone whose blood level rises in heart failure. ~bnp
+C-type natriuretic peptide|uh2|Endothelial and brain hormone that dilates vessels but is weak on sodium. ~cnp
+Corin|ur1|Cardiac serine protease that cleaves proANP.
+Urodilatin|ua2|Kidney-made relative of ANP with four extra amino acids.
+#Coronary perfusion|heart
+Myocardial ischaemia|cb3|Oxygen demand of the heart exceeds its supply. ~ischemia
+Coronary spasm|as2|Transient narrowing that causes Prinzmetal angina at rest. ~spasm
+Coronary steal|ar2|Diversion of blood away from an underperfused zone into normal vessels. ~theft
+Myocardial stunning|as3|Temporary loss of contraction after flow has been restored. ~stunn
+#Ventilation|lung
+Tidal volume|ue1|Air moved in one quiet breath, about 500 ml.
+Vital capacity|ue4|Largest volume that can be breathed out after a full inspiration.
+Residual volume|ug2|Air that stays in the lungs after a maximal expiration.
+Functional residual capacity|ah2|Air still in the chest after a quiet breath out. ~residual
+FEV1|ac2|Volume blown out in the first second of a forced expiration.
+Spirometry|uc2|Test that measures how much and how fast a person can breathe out.
+Boyle law|ac1|Pressure and volume of a gas are inversely related at constant temperature. ~boyle
+Lung compliance|ub2|Change in volume for each unit change in pressure. ~compliance
+Surfactant|uh3|Lipoprotein film that lowers surface tension in alveoli. ~surfactant
+Type II pneumocyte|ue3|Alveolar cell that makes surfactant and replaces its flat neighbours. ~type ii
+Intrapleural pressure|as1|Normally below atmospheric, it keeps the lungs expanded. ~pleural pressure
+Anatomical dead space|ar1|About 150 ml of the conducting airways, where no gas exchange occurs. ~dead space
+Intercostal muscles|u2|Lie between the ribs and move the rib cage during breathing. ~intercostal
+#Gas exchange|lung
+Alveolus|ua2|Thin-walled air sac where oxygen meets blood. ~alveoli
+Fick law|ac2|Diffusion rises with area and gradient and falls with thickness. ~fick
+Ventilation-perfusion ratio|ac3|Match between air and blood flow, about 0.8 for the whole lung. ~perfusion
+Pulmonary shunt|ar2|Blood passes through the lung without meeting ventilated air. ~shunt
+Bohr effect|ae2|Acid and carbon dioxide make haemoglobin let go of oxygen. ~bohr
+Haldane effect|ax2|Deoxygenated haemoglobin carries more carbon dioxide. ~haldane
+Oxygen dissociation curve|ac2|Sigmoid graph of haemoglobin saturation against partial pressure. ~dissociation curve
+2,3-BPG|ae1|Red cell metabolite that lowers haemoglobin's affinity for oxygen. ~bisphosphoglycerate
+Bicarbonate|us2|Main form in which carbon dioxide travels in blood.
+Carbonic anhydrase|ur2|Zinc enzyme of red cells that combines CO2 with water.
+Carbon monoxide|cb3|Colourless gas that binds haemoglobin over 200 times better than oxygen.
+Hypoxic vasoconstriction|as2|Lung arterioles narrow where oxygen is low, diverting blood. ~hypoxi
+#Kidney|kidney
+Nephron|ue4|Functional unit of the kidney, about one million in each. ~nephrons
+Glomerulus|ux4|Capillary tuft that filters plasma into Bowman's capsule. ~glomeruli
+Podocyte|ug2|Cell whose foot processes and slit diaphragms guard the filter. ~podocytes
+Proximal tubule|ua3|Reabsorbs about two thirds of the filtered sodium and water. ~proximal convoluted
+Loop of Henle|ub3|Builds the salt gradient of the medulla by countercurrent multiplication. ~henle
+Collecting duct|ub2|Final adjuster of urine, sensitive to vasopressin. ~collecting ducts
+Juxtaglomerular apparatus|ub3|Sensor beside the filtering tuft that controls renin release. ~juxtaglomerular
+Erythropoietin|ub3|Kidney hormone that stimulates red cell production.
+Glomerular filtration rate|ac2|About 125 ml a minute in a healthy adult. ~filtration rate
+#Acid, base and salt|molecule
+Metabolic acidosis|cb3|Low blood bicarbonate, met by fast, deep breathing. ~acidosis
+Respiratory alkalosis|cf2|Low carbon dioxide caused by overbreathing. ~alkalosis
+Sodium|ur1|Main cation of the extracellular fluid.
+Potassium|us1|Main cation inside cells; high blood levels can stop the heart.
+Calcium|ub1|Ion that triggers muscle contraction and the release of vesicles.
+Magnesium|uh1|Cofactor of ATP reactions; its lack can prolong the QT interval.
