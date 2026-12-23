@@ -27,7 +27,12 @@ function set(next: Partial<Account>) {
 }
 
 /** Read at once, because the sign-in library clears the address. */
-export const badLink = typeof location !== "undefined" && location.hash.includes("error_code=");
+export const returnError = (() => {
+  if (typeof location === "undefined") return "";
+  const got = new URLSearchParams(location.hash.slice(1) || location.search);
+  if (got.get("error_code") === "otp_expired") return 'That email link has expired or was already used. Try to sign in, or ask for a new link with "I forgot my password".';
+  return got.has("error") ? "The sign-in was not finished. Please try again." : "";
+})();
 
 let client: Promise<SupabaseClient> | null = null;
 /** Loaded on first use, so the page itself does not wait for it. */
@@ -145,6 +150,7 @@ const WORDS: Record<string, string> = {
   same_password: "Choose a password that differs from your old one.",
 };
 function check(error: { code?: string; message: string } | null) {
+  if (error && /^Error sending/.test(error.message)) throw new Error("We could not send the email just now. Please try again later.");
   if (error) throw new Error(WORDS[error.code ?? ""] ?? error.message);
 }
 const home = () => `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/account/`;
@@ -154,6 +160,22 @@ export async function signUp(name: string, email: string, password: string): Pro
   const { data, error } = await (await backend()).auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: home() } });
   check(error);
   return data.session === null;
+}
+/** Asks which ways to sign in are switched on, so the page never offers one that would fail. */
+export async function googleReady(): Promise<boolean> {
+  try {
+    const r = await fetch(`${BACKEND_URL}/auth/v1/settings`, { headers: { apikey: BACKEND_KEY } });
+    return ((await r.json()) as { external?: { google?: boolean } }).external?.google === true;
+  } catch { return false; }
+}
+/** Leaves for Google, which sends the player back to the account page. */
+export async function signInWithGoogle() {
+  check((await (await backend()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: home(), queryParams: { prompt: "select_account" } } })).error);
+}
+export async function rename(name: string) {
+  const { error } = await (await backend()).from("profiles").update({ name }).eq("id", account.user);
+  if (error) throw new Error("Your name could not be saved. Use 2 to 20 characters and try again.");
+  set({ name });
 }
 export async function signIn(email: string, password: string) {
   check((await (await backend()).auth.signInWithPassword({ email, password })).error);

@@ -24,6 +24,7 @@ An optional `~word` at the end of a line is the term that was searched for in th
 
 The site talks to the Supabase project named in `src/lib/backend.ts`. The key there is a publishable one, made for browsers.
 
+- "Continue with Google" appears by itself once the Google provider is switched on in Supabase. Those players choose their own player name, so their real name is never shown.
 - `supabase/migrations/`: tables and access rules. Players can read only their own rows, and only the server changes a duel.
 - `src/server/`: the server side of a duel. It applies every move with the same engine as the site and sends each player a view without the other hand.
 - `supabase/functions/duel/`: the Edge Function. After changing `src/server/` or `src/game/`, run `npm run server` to rebuild `rules.js`, commit it and deploy the function again.

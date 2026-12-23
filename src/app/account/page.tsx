@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog } from "@/components/Dialog";
-import { badLink, deleteAccount, sendReset, setPassword, signIn, signOut, signUp, useAccount } from "@/lib/account";
+import { deleteAccount, googleReady, rename, returnError, sendReset, setPassword, signIn, signInWithGoogle, signOut, signUp, useAccount } from "@/lib/account";
 
 type Mode = "in" | "up" | "forgot";
 const TITLE: Record<Mode, string> = { in: "Sign in", up: "Create an account", forgot: "Reset your password" };
@@ -18,6 +18,35 @@ function useTask() {
   return { busy, error, run, clear: () => setError("") };
 }
 
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
+
+function NameForm({ name, first, onDone }: { name: string; first: boolean; onDone: () => void }) {
+  const [value, setValue] = useState(first ? "" : name);
+  const { busy, error, run } = useTask();
+  return (
+    <form className="account-form" onSubmit={(e) => { e.preventDefault(); void run(async () => { await rename(value.trim()); onDone(); }); }}>
+      <label className="field">Player name
+        <input value={value} onChange={(e) => setValue(e.target.value)} required minLength={2} maxLength={20} autoComplete="nickname" aria-describedby="name-help" />
+        <small id="name-help">Your opponents see this, so you may prefer a nickname.</small>
+      </label>
+      {error && <p className="warn" role="alert">{error}</p>}
+      <div className="row"><button className="primary" disabled={busy || value.trim().length < 2}>Save the name</button>{!first && <button type="button" onClick={onDone}>Cancel</button>}</div>
+    </form>
+  );
+}
+
+/** Given to players who arrive through Google, until they choose a name. */
+const UNNAMED = "Player";
+
 function Enter() {
   const [mode, setMode] = useState<Mode>("in");
   const [name, setName] = useState("");
@@ -25,6 +54,8 @@ function Enter() {
   const [password, setPass] = useState("");
   const [sent, setSent] = useState("");
   const { busy, error, run, clear } = useTask();
+  const [google, setGoogle] = useState(false);
+  useEffect(() => { void googleReady().then(setGoogle); }, []);
   const go = (m: Mode) => { setMode(m); clear(); };
 
   if (sent) {
@@ -41,7 +72,13 @@ function Enter() {
     <>
       <h1>{TITLE[mode]}</h1>
       <p>{mode === "up" ? "An account keeps your cards, decks and credits on every device and lets you play against other people." : mode === "in" ? "Welcome back. Your cards and decks are waiting." : "Enter your email and we will send you a link to choose a new password."}</p>
-      {badLink && <p className="warn" role="alert">That email link has expired or was already used. Try to sign in, or ask for a new link with "I forgot my password".</p>}
+      {returnError && !error && <p className="warn" role="alert">{returnError}</p>}
+      {google && mode !== "forgot" && (
+        <>
+          <button type="button" className="google" disabled={busy} onClick={() => void run(signInWithGoogle)}><GoogleMark />Continue with Google</button>
+          <p className="or">or use your email</p>
+        </>
+      )}
       <form className="account-form" onSubmit={(e) => {
         e.preventDefault();
         void run(async () => {
@@ -79,6 +116,7 @@ function Enter() {
 export default function AccountPage() {
   const account = useAccount();
   const [password, setPass] = useState("");
+  const [naming, setNaming] = useState(false);
   const [removing, setRemoving] = useState(false);
   const { busy, error, run } = useTask();
 
@@ -96,13 +134,18 @@ export default function AccountPage() {
       </div>
     );
   }
+  if (account.name === UNNAMED) {
+    return <div className="account"><h1>Choose your player name</h1><p>You are signed in as {account.email}.</p><NameForm name="" first onDone={() => {}} /></div>;
+  }
   return (
     <div className="account">
       <h1>{account.name}</h1>
+      {naming && <NameForm name={account.name} first={false} onDone={() => setNaming(false)} />}
       <p>Signed in as {account.email}. {account.synced ? "Your progress is saved to your account." : "Saving your progress."}</p>
       <p>Against other players: {account.wins} won, {account.losses} lost.</p>
       <div className="row">
         <Link href="/play/" className="button primary">Play a duel</Link>
+        {!naming && <button onClick={() => setNaming(true)}>Change my name</button>}
         <button disabled={busy} onClick={() => void run(signOut)}>Sign out</button>
       </div>
       {error && <p className="warn" role="alert">{error}</p>}

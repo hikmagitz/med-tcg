@@ -137,6 +137,9 @@ main:has(.duel) { max-width: 1400px; padding: 10px 14px 14px; }
 .account { max-width: 480px; } .account-form { margin: 0 0 20px; }
 .account-form input, .friends input { display: block; width: 100%; margin-top: 6px; }
 .field small { display: block; margin-top: 6px; font-weight: 500; font-size: 1rem; color: var(--soft); }
+.google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: #fff; color: #1f1f1f; border-color: #fff; min-height: 52px; }
+.google:hover:not(:disabled) { background: #eceff1; }
+.or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--soft); } .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .against { margin-bottom: 24px; }
 .friends { display: flex; flex-direction: column; gap: 12px; } .friends > * { margin: 0; } .friends form { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; } .friends .field { margin-bottom: 12px; }
 .friends .button { text-align: center; }
