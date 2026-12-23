@@ -36,3 +36,25 @@ export function Fact({ card }: { card: Card }) {
     </div>
   );
 }
+
+/** Lets long Latin names break at a syllable on small tokens. */
+export const softName = (name: string) => name.replace(/[a-z]{9,}/gi, (word) =>
+  word.replace(/([aeiouy][bcdfghjklmnpqrstvwxz]?)(?=[bcdfghjklmnpqrstvwxz][aeiouy])/gi, (part, _, i: number) => {
+    const end = i + part.length;
+    return end > 2 && end < word.length - 2 ? `${part}\u00AD` : part;
+  }));
+
+/** A card as a row of normal-size text, for screens where a drawn card would be too small to read. */
+export function CardLine({ card: c }: { card: Card }) {
+  return (
+    <div className="card-line" style={{ "--subject": SUBJECT_DARK[c.subject] } as React.CSSProperties}>
+      <Art card={c} />
+      <div>
+        <b><span className="cost" aria-label={`Costs ${c.cost}`}>{c.cost}</span>{c.name}</b>
+        <span className="line-type">{c.type === "unit" ? "Unit" : c.type === "action" ? "Action" : "Condition"}, {c.group}</span>
+        <p>{rulesText(c) || "No special ability."}</p>
+      </div>
+      {c.type === "unit" && <div className="line-stats"><span className="atk" aria-label={`${c.atk} attack`}>{c.atk}</span><span className="hp" aria-label={`${c.hp} health`}>{c.hp}</span></div>}
+    </div>
+  );
+}

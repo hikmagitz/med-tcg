@@ -8,7 +8,7 @@ import { makeQuestion, type Question } from "@/game/quiz";
 import type { Card, GameEvent, GameState, Move, Side, Target, Unit } from "@/game/types";
 import { deckSubjects, recordAnswer, update } from "@/lib/store";
 import type { DuelAction, DuelView } from "@/server/match";
-import { Art, CardView, Fact } from "./CardView";
+import { Art, CardLine, CardView, Fact, softName } from "./CardView";
 import { Dialog } from "./Dialog";
 import { Quiz } from "./Quiz";
 
@@ -37,7 +37,7 @@ function UnitToken({ unit, state, side, legal, picked, usable, pops, onClick, on
       aria-label={`${c.name}, ${atk} attack, ${unit.hp} health${words ? `, ${words}` : ""}${legal ? ", can be targeted" : ""}`}
     >
       <Art card={c} />
-      <span className="unit-name">{c.name}</span>
+      <span className="unit-name">{softName(c.name)}</span>
       <span className="marks" title={words}>{unit.kw.map((k) => <i key={k}>{SYMBOL[k]}</i>)}{unit.stunned && <i>zz</i>}</span>
       <span className={`atk${atk > c.atk! ? " up" : atk < c.atk! ? " down" : ""}`}>{atk}</span>
       <span className={`hp${unit.hp < unit.max ? " down" : unit.max > c.hp! ? " up" : ""}`}>{unit.hp}</span>
@@ -46,7 +46,19 @@ function UnitToken({ unit, state, side, legal, picked, usable, pops, onClick, on
   );
 }
 
-function HeroBar({ state, side, name, legal, pops, onClick, onLook }: { state: GameState; side: Side; name: string; legal: boolean; pops: Pop[]; onClick: () => void; onLook: (c: Card | null) => void }) {
+/** A hand card on small screens: big enough to tap, with its text shown once it is picked. */
+function HandToken({ card: c, dim }: { card: Card; dim: boolean }) {
+  return (
+    <span className={`token small-only${dim ? " dim" : ""}`} style={{ "--subject": SUBJECT_DARK[c.subject] } as React.CSSProperties}>
+      <span className="cost">{c.cost}</span>
+      <Art card={c} />
+      <span className="unit-name">{softName(c.name)}</span>
+      {c.type === "unit" ? <><span className="atk">{c.atk}</span><span className="hp">{c.hp}</span></> : <span className="token-kind">{c.type === "action" ? "Action" : "Condition"}</span>}
+    </span>
+  );
+}
+
+function HeroBar({ state, side, name, legal, pops, onClick, onLook, children }: { children?: React.ReactNode; state: GameState; side: Side; name: string; legal: boolean; pops: Pop[]; onClick: () => void; onLook: (c: Card | null) => void }) {
   const p = state.players[side];
   return (
     <div className={`hero-bar side-${side}`}>
@@ -66,6 +78,7 @@ function HeroBar({ state, side, name, legal, pops, onClick, onLook }: { state: G
           <button key={c.card} onClick={() => onLook(card(c.card))} aria-label={`${card(c.card).name}, ${c.turns} turns left`}>{card(c.card).name} <b>{c.turns}</b></button>
         ))}
       </div>
+      {children}
     </div>
   );
 }
@@ -104,6 +117,7 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
   const [askedRound, setAskedRound] = useState(0);
   const [asked, setAsked] = useState<string[]>([]);
   const [leaving, setLeaving] = useState(false);
+  const [menu, setMenu] = useState(false);
   const popId = useRef(0);
   const paid = useRef(false);
   const foeQuiz = useRef(0);
@@ -233,7 +247,9 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
   return (
     <div className="duel">
       <div className="table">
-        <HeroBar state={state} side={1} name={foeName} legal={legal.includes(hero(1))} pops={popsFor("hero1")} onClick={() => tapTarget(hero(1))} onLook={setLook} />
+        <HeroBar state={state} side={1} name={foeName} legal={legal.includes(hero(1))} pops={popsFor("hero1")} onClick={() => tapTarget(hero(1))} onLook={setLook}>
+          <button className="menu small-only" onClick={() => setMenu(true)}>Menu</button>
+        </HeroBar>
         <div className="board" aria-label="Opponent's units">
           {foe.board.map((u) => <UnitToken key={u.uid} unit={u} state={state} side={1} legal={legal.includes(u.uid)} picked={false} usable={false} pops={popsFor(u.uid)} onClick={() => tapUnit(u, 1)} onLook={setLook} />)}
           {foe.board.length === 0 && <span className="empty">No units</span>}
@@ -242,7 +258,7 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
           <p aria-live="polite">{online?.error ? <span className="warn">{online.error}</span> : status}</p>
           {online && phase === "play" && state.winner === null && <Clock due={online.due} />}
           <button className={canAsk ? "ask" : ""} disabled={!canAsk} onClick={() => void ask()}>
-            {canAsk ? "Knowledge check, +1 ATP" : "Question used"}
+            {canAsk ? <><span className="wide-only">Knowledge check, +1 ATP</span><span className="small-only">Question, +1 ATP</span></> : myTurn ? "Question used" : "Question"}
           </button>
           <button className="primary" disabled={!myTurn} onClick={() => act({ type: "end" })}>End turn</button>
         </div>
@@ -251,7 +267,7 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
           {me.board.length === 0 && <span className="empty">Play a unit to defend yourself</span>}
         </div>
         <HeroBar state={state} side={0} name="You" legal={false} pops={popsFor("hero0")} onClick={() => {}} onLook={setLook} />
-        <div className="hand" aria-label="Your hand">
+        <div className={`hand${me.hand.length > 5 ? " two-rows" : ""}`} aria-label="Your hand">
           {me.hand.map((h) => {
             const c = card(h.card), ok = myTurn && canPlay(state, 0, h.uid), on = selected?.uid === h.uid;
             return (
@@ -260,7 +276,8 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
                 onDoubleClick={() => { if (ok && !targetsFor(state, 0, c)) act({ type: "play", uid: h.uid }); }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setLook(c)} onPointerLeave={() => setLook(null)}
                 aria-label={`${c.name}, costs ${c.cost}${ok ? ", can be played" : ""}`}>
-                <CardView card={c} dim={myTurn && !ok} />
+                <span className="wide-only"><CardView card={c} dim={myTurn && !ok} /></span>
+                <HandToken card={c} dim={myTurn && !ok} />
               </button>
             );
           })}
@@ -268,16 +285,19 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
         {shown && <div className="shown" role="status"><p>Opponent plays</p><CardView card={shown} /></div>}
       </div>
 
-      <aside className={`inspector${held ? " active" : ""}`}>
+      <aside className={`inspector${inspect ? " active" : ""}`}>
         {inspect ? (
           <>
-            <CardView card={inspect} />
+            <span className="wide-only"><CardView card={inspect} /></span>
+            <div className="small-only"><CardLine card={inspect} /></div>
             <div className="inspect-text">
               {held && (playableNow && myTurn
                 ? needsTarget ? <p className="good">Choose a highlighted target.</p>
                   : <button className="primary big" onClick={() => act({ type: "play", uid: selected!.uid })}>Play this card</button>
                 : <p className="warn">{whyNot(held)}</p>)}
               {held && <button onClick={() => setSelected(null)}>Put back</button>}
+              {!held && unitPicked && <p className="good small-only">Choose a highlighted target to attack.</p>}
+              {!held && <button className="small-only" onClick={() => { setSelected(null); setLook(null); }}>Close</button>}
               {inspect.kw?.map((k) => <p key={k}><b>{keywordName(k)}.</b> {KEYWORD_TEXT[k]}</p>)}
               <Fact card={inspect} />
             </div>
@@ -291,7 +311,8 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
         <Dialog label="Your opening hand" wide>
           <h2>Your opening hand</h2>
           <p>{online ? `${state.turn === 0 ? "You go" : `${foeName} goes`} first.` : `You go first against the ${foeName}.`} Cheap cards are useful early. You can swap this hand once.</p>
-          <div className="opening">{me.hand.map((h) => <CardView key={h.uid} card={card(h.card)} />)}</div>
+          <div className="opening wide-only">{me.hand.map((h) => <CardView key={h.uid} card={card(h.card)} />)}</div>
+          <div className="opening-lines small-only">{me.hand.map((h) => <CardLine key={h.uid} card={card(h.card)} />)}</div>
           <div className="row">
             {view?.opening?.ready ? <p>Waiting for {foeName} to choose.</p> : online ? (
               <>
@@ -315,6 +336,13 @@ export function Duel({ mine, theirs, foeName, level, reward, seed, onLeave, onAg
           <Quiz question={question} reward="You gained 1 ATP." doneLabel="Back to the duel"
             onAnswer={(right, pick) => { if (online) void online.send({ do: "answer", pick }); recordAnswer(question.answer.id, right, 0); if (!online && right) commit(grantEnergy(state, 0, 1)); }}
             onDone={() => setQuestion(null)} />
+        </Dialog>
+      )}
+      {menu && !leaving && state.winner === null && (
+        <Dialog label="Menu" onClose={() => setMenu(false)}>
+          <h2>What happened</h2>
+          {log.length ? <ol className="log-list">{log.map((l, i) => <li key={log.length - i}>{l}</li>)}</ol> : <p>Nothing yet.</p>}
+          <div className="row"><button className="primary" onClick={() => setMenu(false)}>Back to the duel</button><button onClick={() => { setMenu(false); setLeaving(true); }}>Leave the duel</button></div>
         </Dialog>
       )}
       {leaving && state.winner === null && (
