@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Dialog } from "@/components/Dialog";
-import { deleteAccount, sendReset, setPassword, signIn, signOut, signUp, useAccount } from "@/lib/account";
+import { badLink, deleteAccount, sendReset, setPassword, signIn, signOut, signUp, useAccount } from "@/lib/account";
 
 type Mode = "in" | "up" | "forgot";
 const TITLE: Record<Mode, string> = { in: "Sign in", up: "Create an account", forgot: "Reset your password" };
@@ -41,6 +41,7 @@ function Enter() {
     <>
       <h1>{TITLE[mode]}</h1>
       <p>{mode === "up" ? "An account keeps your cards, decks and credits on every device and lets you play against other people." : mode === "in" ? "Welcome back. Your cards and decks are waiting." : "Enter your email and we will send you a link to choose a new password."}</p>
+      {badLink && <p className="warn" role="alert">That email link has expired or was already used. Try to sign in, or ask for a new link with "I forgot my password".</p>}
       <form className="account-form" onSubmit={(e) => {
         e.preventDefault();
         void run(async () => {

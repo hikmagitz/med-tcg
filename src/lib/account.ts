@@ -26,6 +26,9 @@ function set(next: Partial<Account>) {
   listeners.forEach((l) => l());
 }
 
+/** Read at once, because the sign-in library clears the address. */
+export const badLink = typeof location !== "undefined" && location.hash.includes("error_code=");
+
 let client: Promise<SupabaseClient> | null = null;
 /** Loaded on first use, so the page itself does not wait for it. */
 export const backend = () => (client ??= import("@supabase/supabase-js").then(({ createClient }) => createClient(BACKEND_URL, BACKEND_KEY)));
