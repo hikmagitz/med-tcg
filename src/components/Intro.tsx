@@ -2,12 +2,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CardView } from "@/components/CardView";
 import { SEEN } from "@/components/intro-script";
-import { CARDS } from "@/game/cards";
+import { CARDS, SUBJECTS } from "@/game/cards";
+import { SUBJECT_COLOR, SUBJECT_DARK } from "@/game/art";
 
-/** The clip and the animation both last this long; intro.css is timed to its drum roll and to the drop at 2.5 s. */
-const LENGTH = 5000;
-const LEAVE_AT = 4500;
-const SONG = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/intro.mp3`;
+/** The clip and the animation both last this long; intro.css is timed to its beats. */
+const LENGTH = 30000;
+const LEAVE_AT = 29500;
+const SONG = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/intro.mp3?v=2`; // Raise v with each new clip, or browsers may keep the old one.
+
+/** One scene per subject, with three of its rarest cards that have different drawings. */
+const SCENES = SUBJECTS.map((s) => ({
+  ...s,
+  cards: ["legendary", "epic", "rare"].flatMap((rarity) => CARDS.filter((c) => c.subject === s.id && c.rarity === rarity))
+    .filter((c, i, all) => all.findIndex((other) => other.art === c.art) === i).slice(0, 3),
+  style: { "--light": SUBJECT_COLOR[s.id], "--dark": SUBJECT_DARK[s.id] } as React.CSSProperties,
+}));
+/** Those cards again, mixed, as three rows that stream past. */
+const ROWS = [0, 1, 2].map((row) => SCENES.map((s, i) => s.cards[(i + row) % 3]));
 
 /** The body on the left, its invaders on the right. */
 const TEAMS = ["Left ventricle", "Purkinje cell", "Neutrophil", "Influenza virus", "Staphylococcus aureus", "Candida albicans"]
@@ -25,6 +36,7 @@ export function Intro() {
   const song = useRef<HTMLAudioElement | null>(null);
   const timers = useRef<number[]>([]);
   const over = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
 
   const stop = useCallback(() => {
     timers.current.forEach(clearTimeout);
@@ -48,9 +60,9 @@ export function Intro() {
   }, [finish]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (!root.dataset.intro) { setStage("over"); return; }
-    root.dataset.intro = "on";
+    const page = document.documentElement;
+    if (!page.dataset.intro) { setStage("over"); return; }
+    page.dataset.intro = "on";
     const audio = new Audio(SONG);
     audio.preload = "auto";
     song.current = audio;
@@ -62,6 +74,21 @@ export function Intro() {
     timers.current.push(window.setTimeout(ask, 2500));
     return () => { settled = true; stop(); };
   }, [play, stop]);
+
+  // Drawing the first frame takes a moment on a phone, so the animation catches up with the song.
+  useEffect(() => {
+    if (stage !== "playing" || !song.current || song.current.paused) return;
+    const now = song.current.currentTime * 1000;
+    for (const a of root.current?.getAnimations({ subtree: true }) ?? []) a.currentTime = now;
+  }, [stage]);
+
+  // Leaving the tab or locking the phone ends the opening, and the song with it.
+  useEffect(() => {
+    if (stage !== "playing" && stage !== "leaving") return;
+    const onHide = () => { if (document.hidden) finish(); };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, [stage, finish]);
 
   // The page behind stays out of reach of the keyboard and of screen readers.
   useEffect(() => {
@@ -89,12 +116,21 @@ export function Intro() {
   if (stage === "over") return null;
   const moving = stage === "playing" || stage === "leaving";
   return (
-    <div className={`intro ${stage}`} role="dialog" aria-label="Grand Rounds opening" onClick={moving ? finish : undefined}>
+    <div ref={root} className={`intro ${stage}`} role="dialog" aria-label="Grand Rounds opening">
       <div className="intro-rays" />
       {moving && <>
-        <svg className="intro-pulse" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength="1" d="M0 100h170l18-22 18 22h40l14 16 26-104 30 168 20-80h110l18-22 18 22h40l14 16 26-104 30 168 20-80h110l18-22 18 22h40l14 16 26-104 30 168 20-80h110" />
-        </svg>
+        <Pulse />
+        {SCENES.map((scene, i) => (
+          <div key={scene.id} className="intro-scene" style={{ ...scene.style, "--n": i } as React.CSSProperties} aria-hidden="true">
+            <h2>{scene.name}</h2>
+            <div className="intro-trio">{scene.cards.map((c) => <div key={c.id}><CardView card={c} /></div>)}</div>
+          </div>
+        ))}
+        <div className="intro-stream" aria-hidden="true">
+          <div className="intro-rows">{ROWS.map((row, i) => <div key={i}>{row.map((c) => <CardView key={c.id} card={c} />)}</div>)}</div>
+          <h2>{CARDS.length.toLocaleString("en")} cards</h2>
+        </div>
+        <Pulse again />
         <div className="intro-cards" aria-hidden="true">
           {TEAMS.map((c) => <div key={c.id} className="intro-card"><div><CardView card={c} /></div></div>)}
         </div>
@@ -107,8 +143,17 @@ export function Intro() {
       </div>
       {moving && <div className="intro-flash" />}
       {stage === "ready" && <button className="intro-start" onClick={start}><span>Tap to start</span></button>}
-      {(moving || stage === "ready") && <button className="intro-skip" onClick={(e) => { e.stopPropagation(); finish(); }}>Skip</button>}
+      {(moving || stage === "ready") && <button className="intro-skip" onClick={finish}>Skip</button>}
     </div>
+  );
+}
+
+/** The heartbeat line: slow at the start, and once more before the two teams meet. */
+function Pulse({ again }: { again?: boolean }) {
+  return (
+    <svg className={`intro-pulse${again ? " again" : ""}`} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 100h170l18-22 18 22h40l14 16 26-104 30 168 20-80h110l18-22 18 22h40l14 16 26-104 30 168 20-80h110l18-22 18 22h40l14 16 26-104 30 168 20-80h110" />
+    </svg>
   );
 }
 

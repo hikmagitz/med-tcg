@@ -1,28 +1,53 @@
-/* The five-second opening. Times follow public/intro.mp3: the drum roll runs from 0.7 s to the drop at 2.5 s, with a second hit at 3.4 s. */
+/* The thirty-second opening. Times follow public/intro.mp3, which has a bar every 1.8 s:
+   0 s heartbeat, 3.05 s eight subject scenes of one bar each, 17.45 s stream of cards, 20.95 s heartbeat again,
+   22.7 s drum roll and two teams, 24.5 s drop and logo, then hits at 25.4, 27.15 and 28.05 s. */
 .intro { display: none; }
 html[data-intro] { overflow: hidden; }
 html[data-intro] .intro { display: grid; grid-template: 100% / 100%; place-items: center; }
-.intro { --drop: 2.5s; position: fixed; inset: 0; z-index: 1000; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: radial-gradient(circle at 50% 45%, #2f7a80, #174a4f 45%, #08201f 100%); }
+.intro { --drop: 24.5s; position: fixed; inset: 0; z-index: 1000; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: radial-gradient(circle at 50% 45%, #2f7a80, #174a4f 45%, #08201f 100%); }
 .intro > * { grid-area: 1 / 1; pointer-events: none; } .intro > button { pointer-events: auto; }
-.intro.playing, .intro.leaving { cursor: pointer; }
 .intro.leaving { animation: intro-leave .5s ease-in both; }
 @keyframes intro-leave { to { opacity: 0; transform: scale(1.18); } }
 
 .intro-rays { width: 220vmax; height: 220vmax; opacity: .16; background: repeating-conic-gradient(#fbe3a4 0 9deg, transparent 9deg 20deg); mask-image: radial-gradient(circle, #000 8%, transparent 48%); -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 48%); animation: intro-turn 40s linear infinite; }
-.playing .intro-rays, .leaving .intro-rays { animation: intro-turn 40s linear infinite, intro-rays 5s linear both; }
+.playing .intro-rays, .leaving .intro-rays { animation: intro-turn 40s linear infinite, intro-rays 5s linear 22s both; }
 @keyframes intro-turn { to { rotate: 360deg; } }
 @keyframes intro-rays { 0%, 49% { opacity: 0; scale: .4; } 53% { opacity: .55; scale: 1.1; } 100% { opacity: .32; scale: 1; } }
 
 /* Heartbeat line, before the cards arrive */
-.intro-pulse { width: 100%; height: min(34vh, 260px); overflow: visible; animation: intro-gone .35s ease-in 2.1s both; }
-.intro-pulse path { fill: none; stroke: #ffd98a; stroke-width: 7; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1 1; animation: intro-draw .95s linear both; filter: drop-shadow(0 0 10px #e08a3c); }
-@keyframes intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.intro-pulse { width: 100%; height: min(34vh, 260px); overflow: visible; animation: intro-draw 2.9s linear both, intro-gone .3s ease-in 3.05s forwards; } .intro-pulse.again { animation-duration: 1.7s, .3s; animation-delay: 21s, 24.1s; }
+.intro-pulse path { fill: none; stroke: #ffd98a; stroke-width: 7; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 10px #e08a3c); }
+@keyframes intro-draw { from { clip-path: inset(-50% 100% -50% 0); } to { clip-path: inset(-50% 0 -50% 0); } }
 @keyframes intro-gone { to { opacity: 0; } }
+
+/* Subjects, one bar each: the colour sweeps in from alternating sides and the next scene covers it */
+.intro-scene { --at: calc(3.05s + var(--n) * 1.8s); --side: 1; width: 100%; height: 100%; display: grid; grid-template-rows: auto auto; place-content: center; justify-items: center; gap: 5dvh; visibility: hidden; overflow: hidden; background: radial-gradient(circle at 50% 55%, var(--light), var(--dark) 75%); animation: intro-window 2.2s linear var(--at), intro-sweep .32s cubic-bezier(.2, .8, .3, 1) var(--at) both; }
+.intro-scene:nth-child(odd) { --side: -1; }
+@keyframes intro-window { from, to { visibility: visible; } }
+@keyframes intro-sweep { from { transform: translateX(calc(var(--side) * 130%)) skewX(calc(var(--side) * -12deg)); } to { transform: none; } }
+.intro-scene h2, .intro-stream h2 { margin: 0; padding: 0 5vw; text-align: center; font-size: clamp(2.3rem, min(11vw, 13dvh), 5.6rem); color: #fff6dc; -webkit-text-stroke: .16em #0b2023; paint-order: stroke fill; text-shadow: 0 .09em 0 #0b2023; }
+.intro-scene h2 { position: relative; z-index: 4; animation: intro-word .4s cubic-bezier(.2, 1.5, .4, 1) calc(var(--at) + .12s) both; }
+@keyframes intro-word { from { transform: scale(2.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.intro-trio { --card: min(43vw, 34dvh); display: grid; place-items: center; animation: intro-push 2s linear var(--at) both; }
+@media (min-aspect-ratio: 1) { .intro-trio { --card: min(21vw, 38dvh); } }
+@keyframes intro-push { from { transform: scale(.94); } to { transform: scale(1.08); } }
+.intro-trio > div { grid-area: 1 / 1; width: var(--card); transform: translate(var(--x), var(--y, 0)) rotate(var(--r)); animation: intro-deal .42s cubic-bezier(.2, 1.25, .4, 1) calc(var(--at) + var(--wait)) both; }
+.intro-trio > :nth-child(1) { --x: 0%; --r: 0deg; --wait: .48s; z-index: 3; } .intro-trio > :nth-child(2) { --x: -66%; --y: 6%; --r: -10deg; --wait: .16s; } .intro-trio > :nth-child(3) { --x: 66%; --y: 6%; --r: 10deg; --wait: .32s; }
+@keyframes intro-deal { from { transform: translate(calc(var(--x) * 2), 110dvh) rotate(calc(var(--r) * 5 + 30deg)); } }
+
+/* The whole collection streams past */
+.intro-stream { width: 100%; height: 100%; display: grid; grid-template: 100% / 100%; place-items: center; visibility: hidden; overflow: hidden; background: #0d2b2e; animation: intro-window 3.8s linear 17.45s, intro-reveal .3s ease-out 17.45s both, intro-gone .35s ease-in 20.8s forwards; }
+.intro-stream > * { grid-area: 1 / 1; }
+@keyframes intro-reveal { from { clip-path: circle(0); } to { clip-path: circle(75%); } }
+.intro-rows { --card: max(20vh, 19vw); display: grid; gap: 2vmax; transform: rotate(-9deg); filter: brightness(.62); }
+.intro-rows > div { display: grid; grid-template-columns: repeat(8, var(--card)); gap: 2vmax; animation: intro-slide 3.8s linear 17.45s both; } .intro-rows > :nth-child(2) { animation-direction: reverse; }
+@keyframes intro-slide { from { transform: translateX(calc(var(--card) * 1.3)); } to { transform: translateX(calc(var(--card) * -1.3)); } }
+.intro-stream h2 { font-variant-numeric: lining-nums; font-size: clamp(3.4rem, min(17vw, 26dvh), 10rem); animation: intro-word .45s cubic-bezier(.2, 1.5, .4, 1) 17.75s both; }
 
 /* Two teams of cards fly in on the roll, draw back, and crash together on the drop */
 .intro-cards { display: grid; place-items: center; --card: min(17vw, 34vh); }
-.intro-card { grid-area: 1 / 1; width: var(--card); animation: intro-clash 1.5s linear 2.05s both; }
-.intro-card > div { animation: intro-fly .42s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: var(--at); }
+.intro-card { grid-area: 1 / 1; width: var(--card); animation: intro-clash 1.5s linear 24.05s both; }
+.intro-card > div { animation: intro-fly .42s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(22s + var(--at)); }
 .intro-card:nth-child(-n + 3) { --from: -90vw; --away: -75vw; } .intro-card:nth-child(n + 4) { --from: 90vw; --away: 75vw; }
 .intro-card:nth-child(1) { --x: -37vw; --y: 5vh; --r: -13deg; --at: .68s; } .intro-card:nth-child(4) { --x: 37vw; --y: 5vh; --r: 13deg; --at: .84s; }
 .intro-card:nth-child(2) { --x: -25vw; --y: -2vh; --r: -7deg; --at: 1.02s; } .intro-card:nth-child(5) { --x: 25vw; --y: -2vh; --r: 7deg; --at: 1.18s; }
@@ -44,7 +69,7 @@ html[data-intro] .intro { display: grid; grid-template: 100% / 100%; place-items
 /* The drop */
 .intro-flash { width: 100%; height: 100%; background: #fff8e2; pointer-events: none; animation: intro-flash .55s ease-out calc(var(--drop) - .04s) both; }
 @keyframes intro-flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
-.intro-ring { width: 60vmin; height: 60vmin; border-radius: 50%; border: 5vmin solid #ffe2a0; animation: intro-ring .75s cubic-bezier(.1, .7, .4, 1) var(--drop) both; } .intro-ring.late { border-color: #e08a3c; animation-duration: .6s; animation-delay: 3.4s; }
+.intro-ring { width: 60vmin; height: 60vmin; border-radius: 50%; border: 5vmin solid #ffe2a0; animation: intro-ring .75s cubic-bezier(.1, .7, .4, 1) var(--drop) both; } .intro-ring.late { border-color: #e08a3c; animation-duration: .6s; animation-delay: 27.15s; }
 @keyframes intro-ring { from { transform: scale(.2); opacity: 0; } 3% { opacity: 1; } to { transform: scale(3.6); opacity: 0; border-width: 0; } }
 .intro-sparks { display: grid; place-items: center; }
 .intro-sparks i { grid-area: 1 / 1; width: var(--size); height: var(--size); background: #ffd98a; animation: intro-spark 1.5s cubic-bezier(.08, .75, .35, 1) var(--drop) both; }
@@ -57,10 +82,10 @@ html[data-intro] .intro { display: grid; grid-template: 100% / 100%; place-items
 .intro-emblem { width: var(--logo); height: auto; overflow: visible; filter: drop-shadow(0 10px 0 rgb(0 0 0 / .3)); }
 .hammer { transform-box: fill-box; transform-origin: center; }
 .intro-name { position: relative; margin-top: calc(var(--logo) * -.09); font: 800 calc(var(--logo) * .275)/1 var(--display); letter-spacing: -.01em; white-space: nowrap; color: #fff6dc; -webkit-text-stroke: calc(var(--logo) * .045) #0b2023; paint-order: stroke fill; text-shadow: 0 calc(var(--logo) * .026) 0 #0b2023; }
-/* A band of light crosses the letters on the second hit. */
+/* A band of light crosses the letters on the first hit after the drop. */
 .intro-name::after { content: attr(data-text); position: absolute; inset: 0; -webkit-text-stroke: 0; text-shadow: none; color: transparent; background: linear-gradient(105deg, transparent 42%, #f0a02c 47%, #ffc95e 53%, transparent 58%) 130% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
-.playing .intro-logo, .leaving .intro-logo { animation: intro-slam .5s cubic-bezier(.3, 0, .3, 1) calc(var(--drop) - .1s) both, intro-hit .35s ease-out 3.4s; }
-.playing .intro-name::after, .leaving .intro-name::after { animation: intro-shine .8s ease-in-out 3.4s both; }
+.playing .intro-logo, .leaving .intro-logo { animation: intro-slam .5s cubic-bezier(.3, 0, .3, 1) calc(var(--drop) - .1s) both, intro-hit .35s ease-out 25.4s, intro-hit .35s ease-out 27.15s, intro-hit .35s ease-out 28.05s; }
+.playing .intro-name::after, .leaving .intro-name::after { animation: intro-shine .8s ease-in-out 25.4s both; }
 .playing .hammer, .leaving .hammer { animation: intro-hammer .5s cubic-bezier(.3, 1.7, .5, 1) calc(var(--drop) + .06s) both; }
 @keyframes intro-slam { 0% { transform: scale(4); opacity: 0; } 20% { transform: scale(1); opacity: 1; } 32% { transform: scale(.86, .8) translateY(5%); } 55% { transform: scale(1.07) rotate(-1.5deg); } 78% { transform: scale(.98) rotate(.8deg); } 100% { transform: none; opacity: 1; } }
 @keyframes intro-hit { 30% { transform: scale(1.1); } }
@@ -75,7 +100,8 @@ html[data-intro] .intro { display: grid; grid-template: 100% / 100%; place-items
 .intro-start:hover:not(:disabled) { background: none; }
 .intro-start span { font: 800 clamp(1.4rem, 4.5dvh, 2rem)/1 var(--text); color: #fff; animation: intro-blink 1.2s ease-in-out infinite; text-shadow: 0 3px 0 #0b2023; } .intro-start:focus-visible span { outline: 3px solid var(--iodine); outline-offset: 10px; border-radius: 4px; }
 @keyframes intro-blink { 50% { opacity: .45; } }
-.intro-skip { place-self: end; margin: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 0; background: rgb(8 32 31 / .6); z-index: 1; }
+.intro-skip { place-self: end; margin: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 0; padding: 12px 24px; font-size: 1.2rem; background: var(--paper); color: var(--ink); border: 3px solid #0b2023; box-shadow: 0 4px 0 #0b2023; z-index: 2; }
+.intro-skip:hover:not(:disabled) { background: #fff; }
 
 /* A still picture of the emblem instead of flying cards, flashes and sparks. */
-@media (prefers-reduced-motion: reduce) { .intro-pulse, .intro-cards, .intro-ring, .intro-sparks, .intro-flash { display: none; } .playing .intro-logo, .leaving .intro-logo, .intro .hammer, .intro-rays { animation: none !important; } .playing .intro-rays, .leaving .intro-rays { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .intro-pulse, .intro-scene, .intro-stream, .intro-cards, .intro-ring, .intro-sparks, .intro-flash { display: none; } .playing .intro-logo, .leaving .intro-logo, .intro .hammer, .intro-rays { animation: none !important; } .playing .intro-rays, .leaving .intro-rays { opacity: .2; } }
