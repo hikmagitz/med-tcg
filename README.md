@@ -37,6 +37,7 @@ Collections and credits are saved by the player's own browser, so a determined p
 
 - `src/game/`: rules (`engine.ts`), computer opponent (`ai.ts`), drawings (`art.ts`), decks, packs, questions
 - `src/components/`, `src/app/`: the interface
+- `src/components/Intro.tsx`, `src/app/intro.css`, `public/intro.mp3`: the five-second opening. It plays once per visit and waits for a tap where the browser blocks sound. The animation is timed to the clip, so a new clip needs new times in `intro.css`
 - `.github/workflows/deploy.yml`: tests and publishes to GitHub Pages after each push to `main` (Settings > Pages > Source must be "GitHub Actions")
 
 The clues were written for this game and are for revision only, not for patient care. No course file, book text or figure is included.

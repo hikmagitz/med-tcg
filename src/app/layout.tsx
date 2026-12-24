@@ -6,7 +6,10 @@ import "@fontsource/alegreya-sans/400.css";
 import "@fontsource/alegreya-sans/500.css";
 import "@fontsource/alegreya-sans/700.css";
 import "./globals.css";
+import "./intro.css";
+import { Intro } from "@/components/Intro";
 import { Nav } from "@/components/Nav";
+import { INTRO_SCRIPT } from "@/components/intro-script";
 
 export const metadata: Metadata = {
   title: { default: "Grand Rounds, a medical trading card game", template: "%s | Grand Rounds" },
@@ -16,8 +19,10 @@ export const viewport: Viewport = { themeColor: "#12383c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <Intro />
         <Nav />
         <main>{children}</main>
       </body>
