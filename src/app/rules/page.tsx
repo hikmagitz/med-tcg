@@ -30,6 +30,7 @@ export default function Rules() {
       </dl>
       <h2>Decks and collection</h2>
       <p>A deck has 30 cards from one or two subjects, with up to 2 copies of a card and 1 of a legendary. If your deck runs out, each draw hurts you: 1 damage, then 2, then 3.</p>
+      <p>You get one free pack every day, and you choose its subject. A new one comes at midnight, and missed days do not add up.</p>
       <p>Duels and right answers earn credits. Spend them on packs, or on one exact card you want.</p>
       <h2>Playing against other people</h2>
       <p>With a free account you can meet a random opponent or invite a friend with a code. Each turn lasts 90 seconds. If you run out of time your turn ends, and missing two turns in a row loses the duel. You can close the page and come back while the duel is still running.</p>

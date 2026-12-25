@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { hasCard, card, copyLimit } from "@/game/cards";
 import { STARTERS } from "@/game/decks";
-import { SPARE_VALUE } from "@/game/packs";
+import { dayOf, PACK_PRICE, packOffer, SPARE_VALUE } from "@/game/packs";
 import type { Card } from "@/game/types";
 
 export interface SavedDeck { id: string; name: string; cards: string[] }
@@ -10,6 +10,8 @@ export interface Save {
   version: 1;
   credits: number;
   freePacks: number;
+  /** The day the last daily pack was opened, or "" before the first one. */
+  dailyPack: string;
   owned: Record<string, number>;
   decks: SavedDeck[];
   lastDeck: string;
@@ -29,7 +31,7 @@ let onChange: (() => void) | null = null;
 function fresh(): Save {
   const owned: Record<string, number> = {};
   for (const s of STARTERS) for (const id of new Set(s.cards)) owned[id] = Math.max(owned[id] ?? 0, s.cards.filter((x) => x === id).length);
-  return { version: 1, credits: 200, freePacks: 3, owned, decks: [], lastDeck: STARTERS[0].id, wins: 0, losses: 0, answered: 0, correct: 0, missed: [] };
+  return { version: 1, credits: 200, freePacks: 3, dailyPack: "", owned, decks: [], lastDeck: STARTERS[0].id, wins: 0, losses: 0, answered: 0, correct: 0, missed: [] };
 }
 
 const initial = fresh();
@@ -105,6 +107,23 @@ export function useSave(): Save {
 /** True once the browser's own save is showing, false in the prerendered page. */
 export function useReady(): boolean {
   return useSyncExternalStore(() => () => {}, () => true, () => false);
+}
+
+/** Today's date, which moves on at midnight even while the page stays open. */
+export function useToday(): string {
+  return useSyncExternalStore((l) => {
+    const timer = setInterval(l, 15_000);
+    document.addEventListener("visibilitychange", l);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", l); };
+  }, () => dayOf(new Date()), () => "");
+}
+
+/** Takes the price of one pack from a save. */
+export function payForPack(s: Save, today: string): Save {
+  const offer = packOffer(s, today);
+  if (offer === "daily") return { ...s, dailyPack: today };
+  if (offer === "free") return { ...s, freePacks: s.freePacks - 1 };
+  return offer ? { ...s, credits: s.credits - PACK_PRICE } : s;
 }
 
 /** Adds pack cards; copies beyond the deck limit become credits. Returns the credits gained. */

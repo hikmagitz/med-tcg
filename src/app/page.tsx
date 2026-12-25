@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { CardView } from "@/components/CardView";
 import { CARDS } from "@/game/cards";
-import { useReady, useSave } from "@/lib/store";
+import { packOffer } from "@/game/packs";
+import { useAccount } from "@/lib/account";
+import { useReady, useSave, useToday } from "@/lib/store";
 
 const FAN = ["Mitochondrion", "Purkinje cell", "Staphylococcus aureus", "Left ventricle", "Hippocampus"].map((n) => CARDS.find((c) => c.name === n)!);
 
@@ -10,6 +12,9 @@ export default function Home() {
   const save = useSave();
   const ready = useReady();
   const found = Object.keys(save.owned).length;
+  const today = useToday();
+  const known = useAccount().status !== "loading" && ready;
+  const daily = known && packOffer(save, today) === "daily";
   const packs = save.freePacks;
   return (
     <>
@@ -19,7 +24,7 @@ export default function Home() {
           <p>Build a deck from 1,000 cards on first and second year medicine. Answer a question each turn to gain extra energy, and take your opponent from 30 vitality to zero.</p>
           <div className="row">
             <Link href="/play/" className="button primary">Play a duel</Link>
-            <Link href="/packs/" className="button">{ready && packs > 0 ? `Open ${packs} free ${packs === 1 ? "pack" : "packs"}` : "Open packs"}</Link>
+            <Link href="/packs/" className="button">{daily ? "Open today's free pack" : known && packs > 0 ? `Open ${packs} free ${packs === 1 ? "pack" : "packs"}` : "Open packs"}</Link>
           </div>
         </div>
         <div className="fan" aria-hidden="true">{FAN.map((c) => <CardView key={c.id} card={c} />)}</div>

@@ -7,6 +7,19 @@ export const CRAFT_PRICE: Record<Rarity, number> = { common: 40, uncommon: 80, r
 /** Credits paid when a pack holds a card you already have enough copies of. */
 export const SPARE_VALUE: Record<Rarity, number> = { common: 5, uncommon: 10, rare: 25, epic: 80, legendary: 250 };
 
+/** The player's own calendar day, such as "2026-12-25". Later days sort after earlier ones. */
+export function dayOf(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+export type PackOffer = "daily" | "free" | "credits";
+/** How the next pack is paid for: today's free pack first, then other free packs, then credits. Null means it cannot be. */
+export function packOffer(s: { dailyPack: string; freePacks: number; credits: number }, today: string): PackOffer | null {
+  if (today > s.dailyPack) return "daily";
+  if (s.freePacks > 0) return "free";
+  return s.credits >= PACK_PRICE ? "credits" : null;
+}
+
 function roll(rand: () => number, best: boolean): Rarity {
   const r = rand();
   if (best) return r < 0.08 ? "legendary" : r < 0.3 ? "epic" : "rare";

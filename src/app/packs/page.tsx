@@ -4,9 +4,10 @@ import { CardDialog } from "@/components/CardDialog";
 import { CardView } from "@/components/CardView";
 import { SUBJECTS } from "@/game/cards";
 import { SUBJECT_DARK } from "@/game/art";
-import { openPack, PACK_PRICE } from "@/game/packs";
+import { openPack, PACK_PRICE, packOffer } from "@/game/packs";
 import type { Card, SubjectId } from "@/game/types";
-import { collect, update, useReady, useSave } from "@/lib/store";
+import { useAccount } from "@/lib/account";
+import { collect, payForPack, update, useReady, useSave, useToday } from "@/lib/store";
 
 export default function Packs() {
   const save = useSave();
@@ -14,12 +15,16 @@ export default function Packs() {
   const [pack, setPack] = useState<{ cards: Card[]; fresh: boolean[]; refund: number; key: number } | null>(null);
   const [turned, setTurned] = useState<boolean[]>([]);
   const [detail, setDetail] = useState<Card | null>(null);
-  const free = save.freePacks > 0;
-  const can = ready && (free || save.credits >= PACK_PRICE);
+  const today = useToday();
+  // Until sign-in is settled, the guest's packs show, and opening one would not count for the account.
+  const known = useAccount().status !== "loading" && ready;
+  const offer = known ? packOffer(save, today) : null;
+  const can = offer !== null;
+  const free = offer === "daily" || offer === "free";
 
   function open(subject: SubjectId | "all") {
     if (!can) return;
-    update((s) => (free ? { ...s, freePacks: s.freePacks - 1 } : { ...s, credits: s.credits - PACK_PRICE }));
+    update((s) => payForPack(s, today));
     const cards = openPack(subject);
     const fresh = cards.map((c) => !save.owned[c.id]);
     const refund = collect(cards);
@@ -32,8 +37,11 @@ export default function Packs() {
     <>
       <h1>Packs</h1>
       <p className="lede">
-        {ready && free ? `You have ${save.freePacks} free ${save.freePacks === 1 ? "pack" : "packs"}.` : `A pack costs ${PACK_PRICE} credits.`} Each holds five cards, and the last one is rare or better.
-        {ready && !can && " Win a duel or answer study questions to earn more credits."}
+        {offer === "daily" ? "Your free pack for today is ready. Pick any pack below."
+          : offer === "free" ? `You have ${save.freePacks} more free ${save.freePacks === 1 ? "pack" : "packs"}.`
+          : `A pack costs ${PACK_PRICE} credits.`}
+        {known && offer !== "daily" && " Your next daily free pack comes at midnight."} Each holds five cards, and the last one is rare or better.
+        {known && !can && " Win a duel or answer study questions to earn more credits."}
       </p>
       {pack && (
         <section className="opened" key={pack.key} aria-label="Your new cards">
@@ -55,7 +63,7 @@ export default function Packs() {
       )}
       <div className="pack-list">
         <button className="pack" style={{ "--subject": "#1f2d33" } as React.CSSProperties} disabled={!can} onClick={() => open("all")}>
-          <b>All subjects</b><span>1,000 possible cards</span>
+          <b>All subjects</b><span>{free ? "Open for free" : "1,000 possible cards"}</span>
         </button>
         {SUBJECTS.map((s) => (
           <button key={s.id} className="pack" style={{ "--subject": SUBJECT_DARK[s.id] } as React.CSSProperties} disabled={!can} onClick={() => open(s.id)}>
